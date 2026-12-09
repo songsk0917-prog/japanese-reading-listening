@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#172b4d">
+<title>日语精读与听力学习室</title>
+<style>
+:root{--bg:#f3f6fb;--panel:#fff;--ink:#17243a;--muted:#64748b;--line:#dfe6ef;--blue:#315f9d;--soft:#eaf1fb;--green:#eaf6ef;--gold:#fff5df}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:#172b4d;color:white;padding:20px max(18px,calc((100% - 1180px)/2));display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+header h1{font-size:21px;margin:0}header p{margin:3px 0 0;color:#cbd5e1;font-size:13px}
+main{max-width:1180px;margin:22px auto;padding:0 16px 48px}.layout{display:grid;grid-template-columns:260px 1fr;gap:16px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:17px;margin-bottom:15px;box-shadow:0 2px 9px #19365a08}
+h2{font-size:17px;margin:0 0 12px}h3{font-size:15px;margin:0 0 7px}
+textarea{width:100%;min-height:155px;border:1px solid #cbd5e1;border-radius:9px;padding:12px;font:16px/1.8 inherit;resize:vertical}
+button,select,input{font:inherit}button,select{border:1px solid #cbd5e1;background:white;color:var(--ink);border-radius:9px;padding:8px 11px;cursor:pointer}
+button.primary{background:var(--blue);border-color:var(--blue);color:white}button.active{background:var(--soft);border-color:#9db5d5;color:#214e86}
+button:disabled{opacity:.45;cursor:not-allowed}.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.note{font-size:12px;color:var(--muted)}.nav{display:grid;gap:7px}.nav button{text-align:left;padding:11px 12px}.nav button span{display:inline-block;width:25px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:13px}.tabs button{font-size:13px}.tab{display:none}.tab.active{display:block}
+.sentence{padding:13px 0;border-bottom:1px solid var(--line)}.sentence:last-child{border:0}.jp{font-size:20px;line-height:2.1}.zh{color:#475569;margin-top:5px}
+ruby rt{font-size:11px;color:#64748b}.tag{display:inline-block;background:var(--soft);color:#315f9d;border-radius:20px;padding:1px 8px;font-size:11px;margin-right:5px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.mini{border:1px solid var(--line);border-radius:10px;padding:12px}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:9px 7px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:12px;color:var(--muted)}
+.callout{background:var(--gold);padding:11px;border-radius:9px;font-size:13px}.good{background:var(--green);padding:11px;border-radius:9px;font-size:13px}
+.stat{font-size:23px;font-weight:700}.hide{display:none!important}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.nav{grid-template-columns:repeat(2,1fr)}main{padding:0 10px 35px}.panel{padding:14px}.jp{font-size:18px}.grid2{grid-template-columns:1fr}header{padding:16px}}
+</style>
+</head>
+<body>
+<header><div><h1>日语精读与听力学习室</h1><p>Japanese Reading & Listening Studio · N3 / N2 / N1</p></div><div class="note" style="color:#dbeafe">免费起步版 · 手机 / 电脑适配</div></header>
+<main>
+<div class="layout">
+<aside>
+ <section class="panel"><h2>学习工作台</h2><div class="nav">
+ <button class="active" data-view="reader"><span>📖</span>文章精读</button>
+ <button data-view="listening"><span>🎧</span>听力训练</button>
+ <button data-view="grammar"><span>🧩</span>语法解析</button>
+ <button data-view="vocab"><span>📚</span>重点词汇</button>
+ <button data-view="practice"><span>✍️</span>理解练习</button>
+ </div></section>
+ <section class="panel"><h2>学习等级</h2><select id="level" style="width:100%"><option>全部等级 N3-N1</option><option>N3</option><option>N2</option><option>N1</option></select><p class="note">等级是学习标签；实际 JLPT 归类需结合上下文判断。</p></section>
+ <section class="panel"><h2>本机学习记录</h2><div class="stat" id="count">0</div><div class="note">已分析文章次数（保存在此浏览器）</div><button id="resetCount" style="margin-top:9px">清除记录</button></section>
+</aside>
+<div>
+<section class="panel">
+<h2>① 输入日语学习材料</h2>
+<textarea id="source">今後の業務について、改めて確認する必要があります。
+新しい担当者に作業内容を説明したうえで、問題がないか確認してください。
+予定どおりに進まない場合は、早めに上司へ報告することが大切です。</textarea>
+<div class="controls"><button class="primary" id="analyze">分析文章</button><button id="sample">载入示例</button><button id="clear">清空</button><label class="note"><input type="checkbox" id="furigana" checked> 显示假名</label><label class="note"><input type="checkbox" id="zhshow" checked> 显示中文提示</label></div>
+<p class="note">当前版本不需要 API Key。注音和解析使用内置词库及规则，未识别内容会保留原文，不会擅自猜读音。</p>
+</section>
+<section class="panel">
+<div id="reader" class="tab active"><h2>文章精读 · 逐句对照</h2><div id="readingOut" class="note">点击“分析文章”开始。</div></div>
+<div id="listening" class="tab"><h2>听力与朗读</h2>
+<div class="grid2"><div class="mini"><label>朗读者</label><select id="voice" style="width:100%;margin-top:5px"><option value="">正在读取设备声音…</option></select><div class="controls"><button id="refreshVoices">刷新声音</button><button id="testVoice">试听</button></div><p class="note" id="voiceInfo">声音由当前设备和浏览器提供。</p></div>
+<div class="mini"><label>语速</label><select id="rate" style="width:100%;margin-top:5px"><option value=".75">慢速 0.75</option><option value=".9">稍慢 0.9</option><option value="1" selected>正常 1.0</option><option value="1.1">稍快 1.1</option><option value="1.25">快速 1.25</option></select><label style="display:block;margin-top:9px">音调</label><input id="pitch" type="range" min=".7" max="1.4" step=".05" value="1" style="width:100%"></div></div>
+<div class="controls"><button class="primary" id="playAll">▶ 播放全文</button><button id="playCurrent">播放当前句</button><button id="pause">暂停</button><button id="resume">继续</button><button id="stop">停止</button><button id="prev">上一句</button><button id="next">下一句</button></div>
+<label class="note"><input id="blind" type="checkbox"> 盲听模式（隐藏日语原文）</label><div id="listenLine" class="jp" style="margin-top:12px"></div>
+<div class="callout" style="margin-top:12px">说明：本功能调用浏览器 SpeechSynthesis。是否有男女声、声音数量和自然度取决于操作系统及浏览器；网页不能凭空安装声音。建议使用最新版 Edge 或 Chrome，并在系统中安装日语语音。</div>
+</div>
+<div id="grammar" class="tab"><h2>语法解析</h2><div id="grammarOut" class="note">分析文章后显示命中的语法点。</div></div>
+<div id="vocab" class="tab"><h2>重点词汇</h2><div id="vocabOut" class="note">分析文章后显示词汇。</div></div>
+<div id="practice" class="tab"><h2>理解练习</h2><div id="quizOut" class="note">分析文章后生成基于原文的理解问题。</div></div>
+</section>
+<section class="panel"><h2>使用说明与能力边界</h2><div class="good">这是可直接部署的第一版在线网站。支持文章输入、逐句拆分、部分词汇注音、词汇表、规则语法识别、浏览器朗读和本机学习次数记录。</div><p class="note">它目前不是完整 AI 词典：不能保证所有汉字注音、所有 N3-N1 语法识别或高质量整句翻译。后续可在不公开 API 密钥的前提下增加安全的云端 AI 接口。不要把公司机密或个人敏感内容粘贴到公共 AI 服务。</p></section>
+</div></div>
+</main>
+<script>
+const vocab=[
+["今後","こんご","N3","名词","今后；今后的时间","今後の方針（今后的方针）"],
+["業務","ぎょうむ","N3","名词","业务；工作事务","業務を担当する（负责业务）"],
+["改めて","あらためて","N2","副词","重新；再次（带有重新确认、郑重进行的语感）","改めて連絡します（我会再联系）"],
+["確認","かくにん","N3","名词・サ变动词","确认；核实","内容を確認する（确认内容）"],
+["必要","ひつよう","N3","名词・な形容词","必要；需要","対応する必要がある（有必要处理）"],
+["担当者","たんとうしゃ","N2","名词","负责人；经办人员","担当者に確認する（向负责人确认）"],
+["作業","さぎょう","N3","名词・サ变动词","作业；操作；工作","作業を実施する（实施作业）"],
+["説明","せつめい","N3","名词・サ变动词","说明；解释","詳しく説明する（详细说明）"],
+["問題","もんだい","N3","名词","问题；课题","問題が発生する（发生问题）"],
+["予定","よてい","N3","名词・サ变动词","计划；预定","予定どおり（按计划）"],
+["報告","ほうこく","N3","名词・サ变动词","报告；汇报","上司に報告する（向上司汇报）"],
+["上司","じょうし","N3","名词","上司；上级","上司に相談する（向上司商量）"],
+["大切","たいせつ","N3","な形容词","重要；珍贵","大切なポイント（重要的要点）"],
+["場合","ばあい","N3","名词","情况；场合","その場合は（在那种情况下）"],
+["内容","ないよう","N3","名词","内容","内容を整理する（整理内容）"],
+["早め","はやめ","N2","名词・副词","早点；提前一些","早めに知らせる（提前通知）"],
+["進まない","すすまない","N3","动词（進む的ない形）","不进展；无法顺利进行","計画が進まない（计划没有进展）"],
+["新しい","あたらしい","N4","い形容词","新的","新しい方法（新方法）"],
+["こと","こと","N3","形式名词","将动作或状态名词化","確認すること（确认这件事）"]
+];
+const grammar=[
+{p:"～について",lv:"N3",meaning:"关于……；就……",form:"名词＋について",usage:"提出谈论、说明、调查的主题。后面常接説明する、話す、検討する、確認する等。",example:"今後の業務について説明します。",cn:"我将说明今后的业务。"},
+{p:"～必要がある",lv:"N3",meaning:"有必要……",form:"动词辞书形＋必要がある；名词＋の＋必要がある",usage:"表示从客观情况或规则来看，有必要采取某个行动。否定可说「必要はない」。",example:"内容を確認する必要があります。",cn:"有必要确认内容。"},
+{p:"～たうえで",lv:"N2",meaning:"在……之后；完成……的基础上再……",form:"动词た形＋うえで；名词＋の＋うえで",usage:"先完成前项，再以此前项为基础进行后项。比单纯的「～てから」更强调前项是后项的前提。",example:"内容を確認したうえで、返信してください。",cn:"确认内容之后再回复。"},
+{p:"～かどうか",lv:"N3",meaning:"是否……",form:"普通形＋かどうか",usage:"把某件事是否成立作为确认、判断或调查的内容。",example:"問題がないかどうか確認します。",cn:"确认是否没有问题。"},
+{p:"～場合（は）",lv:"N3",meaning:"如果……；在……情况下",form:"动词普通形＋場合；名词＋の場合",usage:"说明某种情况发生时应采取的措施。常用于说明、通知和业务规则。",example:"遅れる場合は連絡してください。",cn:"如果会迟到，请联系。"},
+{p:"～ことが大切",lv:"N3",meaning:"做……是重要的",form:"动词辞书形＋ことが大切",usage:"「こと」把前面的动作名词化，再评价该行为的重要性。",example:"早めに報告することが大切です。",cn:"尽早汇报很重要。"},
+{p:"～どおり",lv:"N2",meaning:"按照……；如同……",form:"名词＋どおり；动词辞书形／た形＋とおり",usage:"表示实际情况与计划、说明或预想一致。",example:"予定どおりに進みました。",cn:"按计划推进了。"}
+];
+let sentences=[],current=0;
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function ruby(s){let out=esc(s);for(const [w,r] of [...vocab].sort((a,b)=>b[0].length-a[0].length)){let re=new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'g');out=out.replace(re,`<ruby>${esc(w)}<rt>${esc(r)}</rt></ruby>`)}return out}
+function split(){return $("source").value.trim().split(/(?<=[。！？!?])/).map(x=>x.trim()).filter(Boolean)}
+function analyze(){
+ let raw=$("source").value.trim();if(!raw){alert("请先输入日语内容");return}
+ sentences=split();current=0;let hits=vocab.filter(v=>raw.includes(v[0]));
+ $("readingOut").innerHTML=sentences.map((s,i)=>`<div class="sentence"><div class="note">第 ${i+1} 句</div><div class="jp">${$("furigana").checked?ruby(s):esc(s)}</div>${$("zhshow").checked?`<div class="zh">${hits.filter(v=>s.includes(v[0])).map(v=>`${esc(v[0])}：${esc(v[4])}`).join("；")||"本地词库暂无足够信息翻译整句。"}</div>`:""}</div>`).join("");
+ let gh=grammar.filter(g=>raw.includes(g.p.replace("～",""))|| (g.p==="～必要がある"&&raw.includes("必要があります"))||(g.p==="～たうえで"&&raw.includes("たうえで"))||(g.p==="～ことが大切"&&raw.includes("ことが大切"))||(g.p==="～かどうか"&&raw.includes("ないか")));
+ $("grammarOut").innerHTML=gh.length?gh.map(g=>`<div class="sentence"><h3>${g.p} <span class="tag">${g.lv}</span></h3><p><b>核心意思：</b>${g.meaning}</p><p><b>接续：</b>${g.form}</p><p><b>详细用法：</b>${g.usage}</p><p><b>例句：</b>${g.example}<br><span class="zh">${g.cn}</span></p></div>`).join(""):"未命中内置语法规则。未命中不代表句子没有语法考点。";
+ $("vocabOut").innerHTML=hits.length?`<table><thead><tr><th>单词</th><th>读音</th><th>等级</th><th>词性</th><th>中文释义与搭配</th></tr></thead><tbody>${hits.map(v=>`<tr><td><b>${v[0]}</b></td><td>${v[1]}</td><td><span class="tag">${v[2]}</span></td><td>${v[3]}</td><td>${v[4]}<br><span class="note">${v[5]}</span></td></tr>`).join("")}</tbody></table>`:"未命中内置词汇。";
+ $("quizOut").innerHTML=`<div class="sentence"><b>问题：</b>这段文章建议在工作没有按计划进展时怎么做？<div class="controls"><button data-answer="a">继续等待</button><button data-answer="b">尽早向上司报告</button><button data-answer="c">取消工作</button></div><div id="answer" class="note"></div></div>`;
+ $("quizOut").querySelectorAll("button").forEach(b=>b.onclick=()=>{$("answer").textContent=b.dataset.answer==="b"?"回答正确。原文：「早めに上司へ報告することが大切です。」":"再读一遍最后一句，寻找「報告」相关内容。"});
+ $("count").textContent=String(Number(localStorage.getItem("jpStudyCount")||0)+1);localStorage.setItem("jpStudyCount",$("count").textContent);renderListen();
+}
+function renderListen(){if(!sentences.length){$("listenLine").textContent="请先分析文章。";return}$("listenLine").textContent=$("blind").checked?"（盲听模式：原文隐藏）":`第 ${current+1}/${sentences.length} 句：${sentences[current]}`}
+function loadVoices(){if(!("speechSynthesis"in window)){$("voiceInfo").textContent="此浏览器不支持语音合成。";return}let vs=speechSynthesis.getVoices().filter(v=>v.lang.toLowerCase().startsWith("ja"));let sel=$("voice"),old=sel.value;sel.innerHTML="";if(!vs.length){sel.innerHTML='<option value="">没有检测到日语声音</option>';$("voiceInfo").textContent="请检查系统是否安装日语语音，然后刷新声音。";return}vs.forEach((v,i)=>{let o=document.createElement("option");o.value=String(i);o.textContent=`${v.name} · ${v.lang}${v.localService?" · 本机":""}`;sel.appendChild(o)});if([...sel.options].some(o=>o.value===old))sel.value=old;$("voiceInfo").textContent=`检测到 ${vs.length} 种日语声音。声音名称不一定能准确判断男女，请逐个试听。`}
+function speak(t){if(!("speechSynthesis"in window)){alert("浏览器不支持语音合成");return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang="ja-JP";u.rate=Number($("rate").value);u.pitch=Number($("pitch").value);let vs=speechSynthesis.getVoices().filter(v=>v.lang.toLowerCase().startsWith("ja"));let chosen=vs[Number($("voice").value)];if(chosen)u.voice=chosen;speechSynthesis.speak(u)}
+document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".nav button").forEach(x=>x.classList.remove("active"));document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));b.classList.add("active");$(b.dataset.view).classList.add("active")});
+$("analyze").onclick=analyze;$("sample").onclick=()=>{$("source").value="今後の業務について、改めて確認する必要があります。\n新しい担当者に作業内容を説明したうえで、問題がないか確認してください。\n予定どおりに進まない場合は、早めに上司へ報告することが大切です。";analyze()};
+$("clear").onclick=()=>{$("source").value="";sentences=[];["readingOut","grammarOut","vocabOut","quizOut","listenLine"].forEach(x=>$(x).textContent="等待输入。");speechSynthesis?.cancel?.()};
+$("furigana").onchange=()=>{if(sentences.length)analyze()};$("zhshow").onchange=()=>{if(sentences.length)analyze()};
+$("playAll").onclick=()=>{if(sentences.length)speak(sentences.join("。"))};$("playCurrent").onclick=()=>{if(sentences[current])speak(sentences[current])};$("pause").onclick=()=>speechSynthesis.pause();$("resume").onclick=()=>speechSynthesis.resume();$("stop").onclick=()=>speechSynthesis.cancel();
+$("prev").onclick=()=>{current=Math.max(0,current-1);renderListen()};$("next").onclick=()=>{current=Math.min(sentences.length-1,current+1);renderListen()};$("blind").onchange=renderListen;
+$("refreshVoices").onclick=loadVoices;$("testVoice").onclick=()=>speak("こんにちは。日本語の発音を確認しましょう。");$("resetCount").onclick=()=>{localStorage.removeItem("jpStudyCount");$("count").textContent="0"};
+$("count").textContent=localStorage.getItem("jpStudyCount")||"0";
+if("speechSynthesis"in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
+analyze();
+</script>
+</body></html>
