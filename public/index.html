@@ -8,7 +8,7 @@
 <section class="panel"><h2>① 输入学习材料</h2><textarea id="source" placeholder="粘贴日语文章、工作邮件、新闻或教材内容……">今後の業務について、改めて確認する必要があります。
 新しい担当者に作業内容を説明したうえで、問題がないか確認してください。
 予定どおりに進まない場合は、早めに上司へ報告することが大切です。</textarea>
-<div class="row" style="margin-top:10px"><button class="primary" id="analyze">开始分析</button><button id="clear">清空</button><label class="toggle"><input type="checkbox" id="furigana" checked> 显示全文假名</label><label class="toggle"><input type="checkbox" id="useAI" checked> 尝试 AI 深度解析</label><select id="level"><option>N3</option><option>N2</option><option selected>N1</option><option>综合</option></select></div>
+<div class="row" style="margin-top:10px"><button class="primary" id="analyze">开始分析</button><button id="clear">清空</button><label class="toggle"><input type="checkbox" id="furigana" checked> 显示全文假名</label><label class="toggle"><input type="checkbox" id="useAI"> 尝试 AI 深度解析</label><select id="level"><option>N3</option><option>N2</option><option selected>N1</option><option>综合</option></select></div>
 <p class="note">本地分析优先运行。若 Cloudflare AI 尚未配置或额度不可用，会自动保留本地结果，不会伪装成 AI 结果。</p><div id="engineStatus" class="status">本地词法引擎正在初始化……</div></section>
 <section class="panel"><div class="tabs"><button class="active" data-tab="reading">逐句精读</button><button data-tab="vocab">逐词解析</button><button data-tab="grammar">语法考点</button><button data-tab="listening">听力训练</button><button data-tab="translation">中文理解</button></div>
 <div class="tab active" id="reading"><div class="row between"><h2>逐句精读</h2><span class="note" id="sentenceCount">等待分析</span></div><div id="readingOut" class="note">输入日语后点击“开始分析”。</div></div>
@@ -18,14 +18,85 @@
 <div class="tab" id="translation"><h2>逐句中文翻译与理解</h2><div id="translationOut" class="note">等待分析。</div></div></section>
 <section class="panel"><h2>② V3 能力说明</h2><div class="good">本版本加入了 Kuromoji 日语形态分析（在线词典资源加载成功时），可识别词语边界、词性、基本形和读音；支持假名显示开关、逐句与逐词结果、语音控制，以及可选 Cloudflare Workers AI 深度解析。</div><div class="warn" style="margin-top:9px">注音准确度取决于形态分析词典及上下文。人名、地名、专业词和多音字仍可能需要人工核对。AI 解析也可能出错，尤其是省略主语、长句和专业术语。</div><p class="footer">如果无法加载在线词法库，会使用有限的内置词汇表作为备用；这时不能保证全文注音完整。AI 功能需要在 Cloudflare Worker 绑定 Workers AI 后才可使用，服务额度与费用规则以 Cloudflare 当前账户为准。</p></section>
 </main>
-<script src="https://unpkg.com/kuromoji@0.1.2/build/kuromoji.js"></script>
 <script>
 const $=id=>document.getElementById(id);const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const FALLBACK={'今後':['こんご','今后','名词'],'業務':['ぎょうむ','业务','名词'],'改めて':['あらためて','重新；再次','副词'],'確認':['かくにん','确认；核实','名词/サ变动词'],'必要':['ひつよう','必要','名词/な形容词'],'担当者':['たんとうしゃ','负责人','名词'],'作業':['さぎょう','作业；工作','名词/サ变动词'],'説明':['せつめい','说明；解释','名词/サ变动词'],'問題':['もんだい','问题','名词'],'予定':['よてい','计划；预定','名词'],'報告':['ほうこく','报告；汇报','名词/サ变动词'],'上司':['じょうし','上司','名词'],'大切':['たいせつ','重要','な形容词'],'場合':['ばあい','情况；场合','名词'],'内容':['ないよう','内容','名词'],'早め':['はやめ','尽早；提前一些','名词/副词'],'進む':['すすむ','前进；进展','五段动词'],'新しい':['あたらしい','新的','い形容词'],'について':['について','关于','语法'],'たうえで':['たうえで','在……之后；在……基础上','语法'],'場合は':['ばあいは','如果……；在……情况下','语法'],'てください':['てください','请……','语法'],'ことが大切':['ことがたいせつ','做……很重要','语法']};
 const GRAMMAR=[['について','N3','关于……','名词＋について','表示谈话、说明、调查或思考的主题。常与話す、説明する、確認する、検討する搭配。'],['必要があります','N3','有必要……','动词辞书形＋必要がある／名词＋の＋必要がある','表示从客观情况或规则来看有采取某动作的必要；语气较客观。'],['たうえで','N2','先……之后再……；在……基础上','动词た形＋うえで／名词＋の＋うえで','强调先完成前项，再以此前提进行后项。'],['ないか','N3','是否……；有没有……','普通形＋か（此处为ない形＋か）','嵌入句中构成间接疑问，例如「問題がないか確認する」。'],['場合は','N3','如果……；在……情况下','动词普通形／名词＋の場合は','提出假设条件或特定情形，后面说明对应处理。'],['ことが大切','N3','做……很重要','动词辞书形＋ことが大切','「こと」将动作名词化，再对其重要性作评价。'],['てください','N5','请……','动词て形＋ください','礼貌请求或指示；商务场景可按语气改为お願いいたします。'],['予定どおり','N2','按计划；如期','名词＋どおり（に）','表示实际情况与预定、标准一致。']];
 let tokenizer=null,tokenizerReady=false,tokenizerFailed=false,sentences=[],tokensBySentence=[],current=0,voices=[];
 function setStatus(t,kind=''){ $('engineStatus').innerHTML=(kind==='error'?'<span style="color:#a33">':'')+esc(t)+(kind==='error'?'</span>':''); }
-function initTokenizer(){if(!window.kuromoji){tokenizerFailed=true;setStatus('在线词法库未加载：当前使用内置备用词表，全文注音覆盖有限。','error');return;}kuromoji.builder({dicPath:'https://unpkg.com/kuromoji@0.1.2/dict/'}).build((err,t)=>{if(err){tokenizerFailed=true;setStatus('词法词典加载失败：将使用备用词表。请检查网络或稍后刷新。','error');return;}tokenizer=t;tokenizerReady=true;setStatus('本地日语词法引擎已就绪。可以进行分词、词性和词典读音分析。');});}
+let tokenizerPromise = null;
+
+function loadKuromojiScript() {
+  if (window.kuromoji) return Promise.resolve();
+
+  return new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = 'https://unpkg.com/kuromoji@0.1.2/build/kuromoji.js';
+    script.async = true;
+
+    const timer = setTimeout(() => {
+      script.remove();
+      reject(new Error('词法引擎加载超时'));
+    }, 12000);
+
+    script.onload = () => {
+      clearTimeout(timer);
+      if (window.kuromoji) resolve();
+      else reject(new Error('词法引擎加载失败'));
+    };
+
+    script.onerror = () => {
+      clearTimeout(timer);
+      reject(new Error('无法连接词法引擎'));
+    };
+
+    document.head.appendChild(script);
+  });
+}
+
+function initTokenizer() {
+  if (tokenizerReady) return Promise.resolve(true);
+  if (tokenizerFailed) return Promise.resolve(false);
+  if (tokenizerPromise) return tokenizerPromise;
+
+  setStatus('正在加载日语词法引擎，请稍候……');
+
+  tokenizerPromise = (async () => {
+    try {
+      await loadKuromojiScript();
+
+      const result = await new Promise((resolve, reject) => {
+        const timer = setTimeout(() => {
+          reject(new Error('日语词典加载超时'));
+        }, 20000);
+
+        kuromoji.builder({
+          dicPath: 'https://unpkg.com/kuromoji@0.1.2/dict/'
+        }).build((err, t) => {
+          clearTimeout(timer);
+          if (err) reject(err);
+          else resolve(t);
+        });
+      });
+
+      tokenizer = result;
+      tokenizerReady = true;
+
+      setStatus('日语词法引擎已就绪。');
+      return true;
+
+    } catch (e) {
+      tokenizerFailed = true;
+      setStatus(
+        '词法引擎加载失败，将使用内置备用词库。全文注音可能不完整。',
+        'error'
+      );
+      return false;
+    }
+  })();
+
+  return tokenizerPromise;
+}
 function splitSentences(t){return t.split(/(?<=[。！？!?])/).map(x=>x.trim()).filter(Boolean)}
 function fallbackTokens(s){let out=[];const keys=Object.keys(FALLBACK).filter(k=>!['について','たうえで','場合は','てください','ことが大切'].includes(k)).sort((a,b)=>b.length-a.length);let i=0;while(i<s.length){let hit=keys.find(k=>s.startsWith(k,i));if(hit){let d=FALLBACK[hit];out.push({surface_form:hit,reading:d[0].toUpperCase(),basic_form:hit,pos:d[2],word_type:'KNOWN'});i+=hit.length;}else{let c=s[i];out.push({surface_form:c,reading:/[ぁ-んァ-ンー]/.test(c)?c:'',basic_form:c,pos:/[一-龯]/.test(c)?'未识别汉字':'其他',word_type:'UNKNOWN'});i++;}}return out;}
 function getTokens(s){return tokenizerReady?tokenizer.tokenize(s):fallbackTokens(s)}
@@ -41,11 +112,49 @@ let unique=[...new Map(tokensBySentence.flat().filter(t=>t.surface_form.trim()&&
 let gs=[...new Map(sentences.flatMap(hits).map(g=>[g[0],g])).values()];$('grammarOut').innerHTML=gs.length?gs.map(g=>`<div class="card"><h3>${esc(g[0])} <span class="pill">JLPT ${g[1]}</span></h3><p><b>核心意思：</b>${esc(g[2])}</p><p><b>接续：</b>${esc(g[3])}</p><p><b>用法：</b>${esc(g[4])}</p><p><b>原文位置：</b>${sentences.filter(s=>s.includes(g[0])).map(esc).join('<br>')}</p></div>`).join(''):'本地规则未匹配到已收录语法。AI 分析开启且服务可用时会尝试补充。';
 $('translationOut').innerHTML=sentences.map((s,i)=>`<div class="sentence"><b>第 ${i+1} 句</b><div class="jp">${renderJP(tokensBySentence[i],show)}</div><div class="zh"><b>逐句翻译：</b><span id="tr-${i}">本地提示：${esc(localTranslation(s,tokensBySentence[i]))}</span></div><div class="struct">逐词提示：${tokensBySentence[i].map(t=>`${esc(t.surface_form)}（${esc(tokenReading(t)||'读音待核')}）`).join(' · ')}</div></div>`).join('');renderListen();}
 async function aiAnalyze(){if(!$('useAI').checked)return;const text=$('source').value.trim();if(!text)return;setStatus('本地分析完成，正在尝试调用 Cloudflare Workers AI……');try{const res=await fetch('/api/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text,level:$('level').value})});if(!res.ok)throw new Error(`服务返回 ${res.status}`);const data=await res.json();if(!data||!Array.isArray(data.sentences))throw new Error('AI 返回格式不符合预期');data.sentences.forEach((x,i)=>{if(i>=sentences.length)return;if(x.translation)$(`tr-${i}`).innerHTML=esc(x.translation);if(x.structure){let el=$(`tr-${i}`).parentElement.nextElementSibling;el.innerHTML='<b>句子结构：</b>'+esc(x.structure);}if(x.grammar&&x.grammar.length){let el=$(`tr-${i}`).parentElement.parentElement;el.insertAdjacentHTML('beforeend',`<div class="hint"><b>AI 语法补充：</b>${x.grammar.map(g=>esc(typeof g==='string'?g:(g.pattern+'：'+g.explanation))).join('<br>')}</div>`);}if(x.vocabulary&&x.vocabulary.length){let el=$(`tr-${i}`).parentElement.parentElement;el.insertAdjacentHTML('beforeend',`<div class="hint"><b>AI 词汇补充：</b>${x.vocabulary.map(v=>esc(typeof v==='string'?v:(v.word+'（'+(v.reading||'')+'）：'+(v.meaning||'')))).join('；')}</div>`);}});setStatus('AI 深度解析已完成（结果可能有误，请结合上下文核对）。');}catch(e){setStatus('AI 服务暂不可用：'+e.message+'。已保留本地分析结果。');}}
-function analyze(){let raw=$('source').value.trim();if(!raw){$('readingOut').textContent='请先输入日语。';return;}sentences=splitSentences(raw);current=0;tokensBySentence=sentences.map(getTokens);renderAll();$('analyze').disabled=true;aiAnalyze().finally(()=>$('analyze').disabled=false);}
+async function analyze() {
+  const raw = $('source').value.trim();
+
+  if (!raw) {
+    $('readingOut').textContent = '请先输入日语。';
+    return;
+  }
+
+  $('analyze').disabled = true;
+  setStatus('正在准备分析……');
+
+  try {
+    await initTokenizer();
+
+    sentences = splitSentences(raw);
+    current = 0;
+    tokensBySentence = sentences.map(getTokens);
+
+    renderAll();
+
+    await aiAnalyze();
+
+    if (!tokenizerReady) {
+      setStatus('分析完成：当前使用内置备用词库，部分读音可能需要核对。');
+    } else if (!$('useAI').checked) {
+      setStatus('本地分析完成。');
+    }
+
+  } catch (e) {
+    setStatus('分析发生错误：' + e.message, 'error');
+  } finally {
+    $('analyze').disabled = false;
+  }
+}
 function renderListen(){if(!sentences.length){$('listenText').textContent='请先分析文章。';return;}$('listenText').textContent=$('blind').checked?'（盲听模式：原文已隐藏）':sentences[current];$('listenStatus').textContent=`当前第 ${current+1} / ${sentences.length} 句`}
 function loadVoices(){if(!('speechSynthesis'in window)){$('voice').innerHTML='<option>浏览器不支持语音合成</option>';return;}voices=speechSynthesis.getVoices().filter(v=>v.lang&&v.lang.toLowerCase().startsWith('ja'));let sel=$('voice'),old=sel.value;sel.innerHTML='';if(!voices.length){sel.innerHTML='<option value="">未检测到日语语音</option>';return;}voices.forEach((v,i)=>{let o=document.createElement('option');o.value=String(i);o.textContent=`${v.name} (${v.lang})${v.default?' · 默认':''}`;sel.appendChild(o)});if(old&&Number(old)<voices.length)sel.value=old;}
 function speak(t){if(!('speechSynthesis'in window)||!t)return;speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';u.rate=Number($('rate').value);u.pitch=Number($('pitch').value);let v=voices[Number($('voice').value)];if(v)u.voice=v;u.onstart=()=>$('listenStatus').textContent='正在朗读……';u.onend=renderListen;speechSynthesis.speak(u)}window.playSentence=i=>{current=i;renderListen();speak(sentences[i])};
 document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');$(b.dataset.tab).classList.add('active')}));
 $('analyze').onclick=analyze;$('clear').onclick=()=>{$('source').value='';sentences=[];['readingOut','vocabOut','grammarOut','translationOut','listenText'].forEach(id=>$(id).textContent='等待输入。');$('sentenceCount').textContent='等待分析';if('speechSynthesis'in window)speechSynthesis.cancel()};$('furigana').onchange=()=>sentences.length&&renderAll();$('play').onclick=()=>speak(sentences.join(''));$('playOne').onclick=()=>speak(sentences[current]);$('previewVoice').onclick=()=>speak('こんにちは。日本語の発音と読み上げ速度を確認します。');$('refreshVoices').onclick=()=>{loadVoices();setTimeout(loadVoices,500)};$('pause').onclick=()=>speechSynthesis.pause();$('resume').onclick=()=>speechSynthesis.resume();$('stop').onclick=()=>{speechSynthesis.cancel();renderListen()};$('prev').onclick=()=>{current=Math.max(0,current-1);renderListen()};$('next').onclick=()=>{current=Math.min(sentences.length-1,current+1);renderListen()};$('blind').onchange=renderListen;$('pitch').oninput=()=>$('pitchVal').textContent=Number($('pitch').value).toFixed(1);
-initTokenizer();if('speechSynthesis'in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices;setTimeout(loadVoices,700)}setTimeout(()=>{if(!tokenizerReady&&!tokenizerFailed)setStatus('词法引擎仍在加载；网络较慢时请稍后刷新。')},5000);analyze();
+if ('speechSynthesis' in window) {
+  loadVoices();
+  speechSynthesis.onvoiceschanged = loadVoices;
+}
+
+setStatus('页面已就绪。请输入日语文章，然后点击「开始分析」。');
 </script></body></html>
