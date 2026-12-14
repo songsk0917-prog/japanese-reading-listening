@@ -3,13 +3,13 @@
 <style>
 :root{--bg:#f4f6fa;--panel:#fff;--ink:#202b3c;--muted:#68778b;--line:#e1e7ef;--blue:#315f9d;--soft:#edf3fb;--green:#eaf6ef;--amber:#fff5df;--red:#fff0ef}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif}header{background:#fff;border-bottom:1px solid var(--line);padding:18px max(16px,calc((100% - 1180px)/2))}h1{font-size:23px;margin:0}header p{margin:3px 0 0;color:var(--muted);font-size:13px}main{max-width:1180px;margin:22px auto;padding:0 15px 50px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}h2{font-size:18px;margin:0 0 12px}h3{font-size:15px;margin:0 0 7px}textarea{width:100%;min-height:150px;border:1px solid #cbd5e1;border-radius:10px;padding:12px;font:16px/1.8 inherit;resize:vertical}button,select,input{font:inherit}button,select{border:1px solid #cbd5e1;background:#fff;color:var(--ink);border-radius:9px;padding:8px 11px}button{cursor:pointer}button.primary{background:var(--blue);color:#fff;border-color:var(--blue)}button:disabled{opacity:.5;cursor:wait}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}.muted,.note{font-size:13px;color:var(--muted)}.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}.tabs button.active{background:var(--soft);border-color:#9db5d5;color:#214e86}.tab{display:none}.tab.active{display:block}.pill{display:inline-block;border-radius:20px;background:var(--soft);color:#315f9d;padding:1px 8px;font-size:12px;margin:2px 4px 2px 0}.sentence{padding:15px 0;border-bottom:1px solid var(--line)}.sentence:last-child{border:0}.jp{font-size:21px;line-height:2.5;overflow-wrap:anywhere}.jp ruby{ruby-position:over}rt{font-size:11px;color:#60738e}.zh{margin-top:7px;color:#34465e}.card{border:1px solid var(--line);border-radius:11px;padding:13px;margin:9px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.hint{background:var(--soft);border-radius:9px;padding:10px 12px;margin-top:8px}.warn{background:var(--amber);border-radius:9px;padding:10px 12px;font-size:13px}.good{background:var(--green);border-radius:9px;padding:10px 12px;font-size:13px}.error{background:var(--red);border-radius:9px;padding:10px 12px;font-size:13px}.word{display:inline-block;border:1px solid var(--line);border-radius:8px;padding:3px 7px;margin:3px}.word b{font-size:15px}.word small{display:block;color:var(--muted)}table{width:100%;border-collapse:collapse}td,th{text-align:left;border-bottom:1px solid var(--line);padding:9px 7px;vertical-align:top}th{font-size:13px;color:var(--muted)}.status{font-size:13px;color:var(--muted);margin-top:8px}.field{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.field label{font-size:13px;color:var(--muted)}input[type=range]{max-width:130px}.toggle{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--muted)}.sentence-head{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.struct{font-size:13px;color:var(--muted);margin-top:5px}.hide-ruby rt{visibility:hidden}.footer{font-size:12px;color:var(--muted)}@media(max-width:700px){main{padding:0 10px 35px}.panel{padding:14px}.grid{grid-template-columns:1fr}.jp{font-size:19px}}
 </style></head><body>
-<header><h1>日语精读与听力学习室 <span class="pill">V3 升级版</span></h1><p>JLPT N3–N1 · 本地词法分析 + 可选 AI 深度解析 · 全文假名 · 逐句逐词学习</p></header>
+<header><h1>日语精读与听力学习室 <span class="pill">V3.1 稳定修复版</span></h1><p>JLPT N3–N1 · 本地词法分析 + 可选 AI 深度解析 · 全文假名 · 逐句逐词学习</p></header>
 <main>
 <section class="panel"><h2>① 输入学习材料</h2><textarea id="source" placeholder="粘贴日语文章、工作邮件、新闻或教材内容……">今後の業務について、改めて確認する必要があります。
 新しい担当者に作業内容を説明したうえで、問題がないか確認してください。
 予定どおりに進まない場合は、早めに上司へ報告することが大切です。</textarea>
 <div class="row" style="margin-top:10px"><button class="primary" id="analyze">开始分析</button><button id="clear">清空</button><label class="toggle"><input type="checkbox" id="furigana" checked> 显示全文假名</label><label class="toggle"><input type="checkbox" id="useAI"> 尝试 AI 深度解析</label><select id="level"><option>N3</option><option>N2</option><option selected>N1</option><option>综合</option></select></div>
-<p class="note">本地分析优先运行。若 Cloudflare AI 尚未配置或额度不可用，会自动保留本地结果，不会伪装成 AI 结果。</p><div id="engineStatus" class="status">本地词法引擎正在初始化……</div></section>
+<p class="note">本地分析优先运行。若 Cloudflare AI 尚未配置或额度不可用，会自动保留本地结果，不会伪装成 AI 结果。</p><div id="engineStatus" class="status">后台词法引擎将在分析时加载……</div></section>
 <section class="panel"><div class="tabs"><button class="active" data-tab="reading">逐句精读</button><button data-tab="vocab">逐词解析</button><button data-tab="grammar">语法考点</button><button data-tab="listening">听力训练</button><button data-tab="translation">中文理解</button></div>
 <div class="tab active" id="reading"><div class="row between"><h2>逐句精读</h2><span class="note" id="sentenceCount">等待分析</span></div><div id="readingOut" class="note">输入日语后点击“开始分析”。</div></div>
 <div class="tab" id="vocab"><h2>逐词解析</h2><div id="vocabOut" class="note">等待分析。</div></div>
@@ -22,84 +22,33 @@
 const $=id=>document.getElementById(id);const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const FALLBACK={'今後':['こんご','今后','名词'],'業務':['ぎょうむ','业务','名词'],'改めて':['あらためて','重新；再次','副词'],'確認':['かくにん','确认；核实','名词/サ变动词'],'必要':['ひつよう','必要','名词/な形容词'],'担当者':['たんとうしゃ','负责人','名词'],'作業':['さぎょう','作业；工作','名词/サ变动词'],'説明':['せつめい','说明；解释','名词/サ变动词'],'問題':['もんだい','问题','名词'],'予定':['よてい','计划；预定','名词'],'報告':['ほうこく','报告；汇报','名词/サ变动词'],'上司':['じょうし','上司','名词'],'大切':['たいせつ','重要','な形容词'],'場合':['ばあい','情况；场合','名词'],'内容':['ないよう','内容','名词'],'早め':['はやめ','尽早；提前一些','名词/副词'],'進む':['すすむ','前进；进展','五段动词'],'新しい':['あたらしい','新的','い形容词'],'について':['について','关于','语法'],'たうえで':['たうえで','在……之后；在……基础上','语法'],'場合は':['ばあいは','如果……；在……情况下','语法'],'てください':['てください','请……','语法'],'ことが大切':['ことがたいせつ','做……很重要','语法']};
 const GRAMMAR=[['について','N3','关于……','名词＋について','表示谈话、说明、调查或思考的主题。常与話す、説明する、確認する、検討する搭配。'],['必要があります','N3','有必要……','动词辞书形＋必要がある／名词＋の＋必要がある','表示从客观情况或规则来看有采取某动作的必要；语气较客观。'],['たうえで','N2','先……之后再……；在……基础上','动词た形＋うえで／名词＋の＋うえで','强调先完成前项，再以此前提进行后项。'],['ないか','N3','是否……；有没有……','普通形＋か（此处为ない形＋か）','嵌入句中构成间接疑问，例如「問題がないか確認する」。'],['場合は','N3','如果……；在……情况下','动词普通形／名词＋の場合は','提出假设条件或特定情形，后面说明对应处理。'],['ことが大切','N3','做……很重要','动词辞书形＋ことが大切','「こと」将动作名词化，再对其重要性作评价。'],['てください','N5','请……','动词て形＋ください','礼貌请求或指示；商务场景可按语气改为お願いいたします。'],['予定どおり','N2','按计划；如期','名词＋どおり（に）','表示实际情况与预定、标准一致。']];
-let tokenizer=null,tokenizerReady=false,tokenizerFailed=false,sentences=[],tokensBySentence=[],current=0,voices=[];
+let tokenizerReady=false,tokenizerFailed=false,tokenizerWorker=null,tokenizerPromise=null,sentences=[],tokensBySentence=[],current=0,voices=[];
+const workerJobs=new Map();let workerJobId=0;
 function setStatus(t,kind=''){ $('engineStatus').innerHTML=(kind==='error'?'<span style="color:#a33">':'')+esc(t)+(kind==='error'?'</span>':''); }
-let tokenizerPromise = null;
-
-function loadKuromojiScript() {
-  if (window.kuromoji) return Promise.resolve();
-
-  return new Promise((resolve, reject) => {
-    const script = document.createElement('script');
-    script.src = 'https://unpkg.com/kuromoji@0.1.2/build/kuromoji.js';
-    script.async = true;
-
-    const timer = setTimeout(() => {
-      script.remove();
-      reject(new Error('词法引擎加载超时'));
-    }, 12000);
-
-    script.onload = () => {
-      clearTimeout(timer);
-      if (window.kuromoji) resolve();
-      else reject(new Error('词法引擎加载失败'));
-    };
-
-    script.onerror = () => {
-      clearTimeout(timer);
-      reject(new Error('无法连接词法引擎'));
-    };
-
-    document.head.appendChild(script);
+function initTokenizer(){
+  if(tokenizerReady)return Promise.resolve(true);
+  if(tokenizerFailed)return Promise.resolve(false);
+  if(tokenizerPromise)return tokenizerPromise;
+  setStatus('正在后台加载日语词法引擎，请稍候……');
+  tokenizerPromise=new Promise(resolve=>{
+    let settled=false;
+    const finish=ok=>{if(settled)return;settled=true;clearTimeout(timer);tokenizerReady=ok;tokenizerFailed=!ok;if(!ok&&tokenizerWorker){tokenizerWorker.terminate();tokenizerWorker=null;}setStatus(ok?'日语词法引擎已就绪。':'词法引擎加载失败，将使用内置备用词库。',ok?'':'error');resolve(ok);};
+    const timer=setTimeout(()=>finish(false),45000);
+    try{
+      if(!window.Worker)throw new Error('浏览器不支持后台线程');
+      tokenizerWorker=new Worker(new URL('./kuromoji-worker.js',location.href));
+      tokenizerWorker.onmessage=e=>{const d=e.data||{};if(d.type==='ready')finish(true);else if(d.type==='init-error')finish(false);else if(d.type==='tokens'){const job=workerJobs.get(d.id);if(job){workerJobs.delete(d.id);job.resolve(d.tokens||[]);}}else if(d.type==='token-error'){const job=workerJobs.get(d.id);if(job){workerJobs.delete(d.id);job.reject(new Error(d.message||'分词失败'));}}};
+      tokenizerWorker.onerror=()=>finish(false);
+    }catch(e){finish(false);}
   });
-}
-
-function initTokenizer() {
-  if (tokenizerReady) return Promise.resolve(true);
-  if (tokenizerFailed) return Promise.resolve(false);
-  if (tokenizerPromise) return tokenizerPromise;
-
-  setStatus('正在加载日语词法引擎，请稍候……');
-
-  tokenizerPromise = (async () => {
-    try {
-      await loadKuromojiScript();
-
-      const result = await new Promise((resolve, reject) => {
-        const timer = setTimeout(() => {
-          reject(new Error('日语词典加载超时'));
-        }, 20000);
-
-        kuromoji.builder({
-          dicPath: 'https://unpkg.com/kuromoji@0.1.2/dict/'
-        }).build((err, t) => {
-          clearTimeout(timer);
-          if (err) reject(err);
-          else resolve(t);
-        });
-      });
-
-      tokenizer = result;
-      tokenizerReady = true;
-
-      setStatus('日语词法引擎已就绪。');
-      return true;
-
-    } catch (e) {
-      tokenizerFailed = true;
-      setStatus(
-        '词法引擎加载失败，将使用内置备用词库。全文注音可能不完整。',
-        'error'
-      );
-      return false;
-    }
-  })();
-
   return tokenizerPromise;
 }
 function splitSentences(t){return t.split(/(?<=[。！？!?])/).map(x=>x.trim()).filter(Boolean)}
 function fallbackTokens(s){let out=[];const keys=Object.keys(FALLBACK).filter(k=>!['について','たうえで','場合は','てください','ことが大切'].includes(k)).sort((a,b)=>b.length-a.length);let i=0;while(i<s.length){let hit=keys.find(k=>s.startsWith(k,i));if(hit){let d=FALLBACK[hit];out.push({surface_form:hit,reading:d[0].toUpperCase(),basic_form:hit,pos:d[2],word_type:'KNOWN'});i+=hit.length;}else{let c=s[i];out.push({surface_form:c,reading:/[ぁ-んァ-ンー]/.test(c)?c:'',basic_form:c,pos:/[一-龯]/.test(c)?'未识别汉字':'其他',word_type:'UNKNOWN'});i++;}}return out;}
-function getTokens(s){return tokenizerReady?tokenizer.tokenize(s):fallbackTokens(s)}
+function getTokens(s){
+  if(!tokenizerReady||!tokenizerWorker)return Promise.resolve(fallbackTokens(s));
+  return new Promise((resolve,reject)=>{const id=++workerJobId;workerJobs.set(id,{resolve,reject});tokenizerWorker.postMessage({type:'tokenize',id,text:s});setTimeout(()=>{const job=workerJobs.get(id);if(job){workerJobs.delete(id);resolve(fallbackTokens(s));}},10000);});
+}
 function tokenReading(t){if(t.reading&&t.reading!=='*')return t.reading.replace(/[ァ-ン]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60));return /^[ぁ-んァ-ンー]+$/.test(t.surface_form)?t.surface_form:''}
 function tokenHTML(t){const w=t.surface_form,r=tokenReading(t);if(!/[一-龯]/.test(w)||!r||r===w)return esc(w);return `<ruby>${esc(w)}<rt>${esc(r)}</rt></ruby>`}
 function renderJP(ts,show){return ts.map(t=>show?tokenHTML(t):esc(t.surface_form)).join('')}
@@ -128,7 +77,7 @@ async function analyze() {
 
     sentences = splitSentences(raw);
     current = 0;
-    tokensBySentence = sentences.map(getTokens);
+    tokensBySentence = await Promise.all(sentences.map(getTokens));
 
     renderAll();
 
