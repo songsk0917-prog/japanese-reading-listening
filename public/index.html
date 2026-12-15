@@ -3,7 +3,7 @@
 <style>
 :root{--bg:#f4f6fa;--panel:#fff;--ink:#202b3c;--muted:#68778b;--line:#e1e7ef;--blue:#315f9d;--soft:#edf3fb;--green:#eaf6ef;--amber:#fff5df;--red:#fff0ef}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif}header{background:#fff;border-bottom:1px solid var(--line);padding:18px max(16px,calc((100% - 1180px)/2))}h1{font-size:23px;margin:0}header p{margin:3px 0 0;color:var(--muted);font-size:13px}main{max-width:1180px;margin:22px auto;padding:0 15px 50px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}h2{font-size:18px;margin:0 0 12px}h3{font-size:15px;margin:0 0 7px}textarea{width:100%;min-height:150px;border:1px solid #cbd5e1;border-radius:10px;padding:12px;font:16px/1.8 inherit;resize:vertical}button,select,input{font:inherit}button,select{border:1px solid #cbd5e1;background:#fff;color:var(--ink);border-radius:9px;padding:8px 11px}button{cursor:pointer}button.primary{background:var(--blue);color:#fff;border-color:var(--blue)}button:disabled{opacity:.5;cursor:wait}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}.muted,.note{font-size:13px;color:var(--muted)}.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}.tabs button.active{background:var(--soft);border-color:#9db5d5;color:#214e86}.tab{display:none}.tab.active{display:block}.pill{display:inline-block;border-radius:20px;background:var(--soft);color:#315f9d;padding:1px 8px;font-size:12px;margin:2px 4px 2px 0}.sentence{padding:15px 0;border-bottom:1px solid var(--line)}.sentence:last-child{border:0}.jp{font-size:21px;line-height:2.5;overflow-wrap:anywhere}.jp ruby{ruby-position:over}rt{font-size:11px;color:#60738e}.zh{margin-top:7px;color:#34465e}.card{border:1px solid var(--line);border-radius:11px;padding:13px;margin:9px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.hint{background:var(--soft);border-radius:9px;padding:10px 12px;margin-top:8px}.warn{background:var(--amber);border-radius:9px;padding:10px 12px;font-size:13px}.good{background:var(--green);border-radius:9px;padding:10px 12px;font-size:13px}.error{background:var(--red);border-radius:9px;padding:10px 12px;font-size:13px}.word{display:inline-block;border:1px solid var(--line);border-radius:8px;padding:3px 7px;margin:3px}.word b{font-size:15px}.word small{display:block;color:var(--muted)}table{width:100%;border-collapse:collapse}td,th{text-align:left;border-bottom:1px solid var(--line);padding:9px 7px;vertical-align:top}th{font-size:13px;color:var(--muted)}.status{font-size:13px;color:var(--muted);margin-top:8px}.field{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.field label{font-size:13px;color:var(--muted)}input[type=range]{max-width:130px}.toggle{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--muted)}.sentence-head{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.struct{font-size:13px;color:var(--muted);margin-top:5px}.hide-ruby rt{visibility:hidden}.listen-line{padding:14px 12px;border-bottom:1px solid var(--line);border-radius:9px}.listen-line.active{background:var(--soft);outline:1px solid #9db5d5}.listen-line .listen-jp{font-size:21px;line-height:2.5;overflow-wrap:anywhere}.listen-line .listen-zh{margin-top:7px;color:#34465e}.listen-line .listen-meta{font-size:12px;color:var(--muted);margin-bottom:4px}.footer{font-size:12px;color:var(--muted)}@media(max-width:700px){main{padding:0 10px 35px}.panel{padding:14px}.grid{grid-template-columns:1fr}.jp{font-size:19px}}
 </style></head><body>
-<header><h1>日语精读与听力学习室 <span class="pill">V4.1 听力与分词修复版</span></h1><p>JLPT N3–N1 · AI 共享分析 · 逐句精读 · 词汇语法 · 听力训练</p></header>
+<header><h1>日语精读与听力学习室 <span class="pill">V4.3 通用词汇与语法增强版</span></h1><p>JLPT N3–N1 · AI 共享分析 · 逐句精读 · 词汇语法 · 听力训练</p></header>
 <main>
 <section class="panel"><h2>① 输入学习材料</h2><textarea id="source" placeholder="粘贴日语文章、工作邮件、新闻或教材内容……">今後の業務について、改めて確認する必要があります。
 新しい担当者に作業内容を説明したうえで、問題がないか確認してください。
@@ -13,15 +13,78 @@
 <section class="panel"><div class="tabs"><button class="active" data-tab="reading">逐句精读</button><button data-tab="vocab">逐词解析</button><button data-tab="grammar">语法考点</button><button data-tab="listening">听力训练</button></div>
 <div class="tab active" id="reading"><div class="row between"><h2>逐句精读</h2><span class="note" id="sentenceCount">等待分析</span></div><div id="readingOut" class="note">输入日语后点击“开始分析”。</div></div>
 <div class="tab" id="vocab"><h2>逐词解析</h2><div id="vocabOut" class="note">等待分析。</div></div>
-<div class="tab" id="grammar"><h2>语法结构与 JLPT 考点</h2><div id="grammarOut" class="note">等待分析。</div></div>
+<div class="tab" id="grammar"><h2>语法结构与 JLPT 考点</h2><p class="note">本地规则识别常见句型、接续表达和助词结构；AI 分析补充语境、语感与例句。两者合并显示，不因没有命中固定句型而留空。</p><div id="grammarOut" class="note">等待分析。</div></div>
 <div class="tab" id="listening"><h2>听力与跟读</h2><div class="grid"><div class="card"><h3>朗读者与语速</h3><div class="field"><label>日语声音</label><select id="voice" style="min-width:190px;max-width:100%"><option>正在读取系统语音……</option></select><button id="refreshVoices">刷新</button></div><div class="row" style="margin-top:9px"><label class="muted">语速</label><select id="rate"><option value="0.65">0.65× 慢速</option><option value="0.8">0.8×</option><option value="0.9">0.9×</option><option value="1" selected>1.0× 标准</option><option value="1.1">1.1×</option><option value="1.2">1.2×</option></select><label class="muted">音调</label><input id="pitch" type="range" min="0.7" max="1.3" step="0.1" value="1"><span id="pitchVal" class="note">1.0</span></div><button id="previewVoice" style="margin-top:9px">试听声音</button></div><div class="card"><h3>播放控制</h3><div class="row"><button id="play" class="primary">▶ 播放全文</button><button id="playOne">播放当前句</button><button id="pause">暂停</button><button id="resume">继续</button><button id="stop">停止</button></div><div class="row" style="margin-top:9px"><button id="prev">上一句</button><button id="next">下一句</button><label class="toggle"><input id="blind" type="checkbox"> 盲听（隐藏原文）</label></div></div></div><div class="row" style="margin-top:12px"><label class="toggle"><input id="listenShowFurigana" type="checkbox" checked> 听力全文显示假名</label><label class="toggle"><input id="listenShowZh" type="checkbox" checked> 听力全文显示中文</label></div><div id="listenText" style="margin-top:12px"></div><div id="listenStatus" class="status">语音来自当前设备/浏览器。可用声音数量和质量因设备而异。</div></div>
 </section>
-<section class="panel"><h2>② V4 能力说明</h2><div class="good">本版本保留 Kuromoji 后台词法分析，并增加 AI 共享解析结果（在线词典资源加载成功时），可识别词语边界、词性、基本形和读音；支持假名显示开关、逐句与逐词结果、语音控制，以及可选 Cloudflare Workers AI 深度解析。</div><div class="warn" style="margin-top:9px">注音准确度取决于形态分析词典及上下文。人名、地名、专业词和多音字仍可能需要人工核对。AI 解析也可能出错，尤其是省略主语、长句和专业术语。</div><p class="footer">如果无法加载在线词法库，会使用有限的内置词汇表作为备用；这时不能保证全文注音完整。AI 功能由 Cloudflare Workers AI 提供，不调用 ChatGPT 会员，也不需要把 API Key 放在网页前端；使用额度和费用以 Cloudflare 账户当前规则为准。</p></section>
+<section class="panel"><h2>② V4.3 能力说明</h2><div class="good">本版本保留 Kuromoji 后台词法分析，并增加 AI 共享解析结果（在线词典资源加载成功时），可识别词语边界、词性、基本形和读音；支持假名显示开关、逐句与逐词结果、语音控制，以及可选 Cloudflare Workers AI 深度解析。</div><div class="warn" style="margin-top:9px">注音准确度取决于形态分析词典及上下文。人名、地名、专业词和多音字仍可能需要人工核对。AI 解析也可能出错，尤其是省略主语、长句和专业术语。</div><p class="footer">如果无法加载在线词法库，会使用有限的内置词汇表作为备用；这时不能保证全文注音完整。AI 功能由 Cloudflare Workers AI 提供，不调用 ChatGPT 会员，也不需要把 API Key 放在网页前端；使用额度和费用以 Cloudflare 账户当前规则为准。</p></section>
 </main>
 <script>
 const $=id=>document.getElementById(id);const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const FALLBACK={'今日':['きょう','今天','名词'],'昨日':['きのう','昨天','名词'],'一昨日':['おととい','前天','名词'],'明日':['あした','明天','名词'],'大人':['おとな','大人；成年人','名词'],'今年':['ことし','今年','名词'],'去年':['きょねん','去年','名词'],'来年':['らいねん','明年','名词'],'日本語':['にほんご','日语','名词'],'日本':['にほん','日本','名词'],'会社':['かいしゃ','公司','名词'],'社会':['しゃかい','社会','名词'],'人間':['にんげん','人类；人','名词'],'一人':['ひとり','一个人；独自','名词'],'二人':['ふたり','两个人','名词'],'今後':['こんご','今后','名词'],'業務':['ぎょうむ','业务','名词'],'改めて':['あらためて','重新；再次','副词'],'確認':['かくにん','确认；核实','名词/サ变动词'],'必要':['ひつよう','必要','名词/な形容词'],'担当者':['たんとうしゃ','负责人','名词'],'作業':['さぎょう','作业；工作','名词/サ变动词'],'説明':['せつめい','说明；解释','名词/サ变动词'],'問題':['もんだい','问题','名词'],'予定':['よてい','计划；预定','名词'],'報告':['ほうこく','报告；汇报','名词/サ变动词'],'上司':['じょうし','上司','名词'],'大切':['たいせつ','重要','な形容词'],'場合':['ばあい','情况；场合','名词'],'内容':['ないよう','内容','名词'],'早め':['はやめ','尽早；提前一些','名词/副词'],'進む':['すすむ','前进；进展','五段动词'],'新しい':['あたらしい','新的','い形容词'],'について':['について','关于','语法'],'たうえで':['たうえで','在……之后；在……基础上','语法'],'場合は':['ばあいは','如果……；在……情况下','语法'],'てください':['てください','请……','语法'],'ことが大切':['ことがたいせつ','做……很重要','语法']};
-const GRAMMAR=[['について','N3','关于……','名词＋について','表示谈话、说明、调查或思考的主题。常与話す、説明する、確認する、検討する搭配。'],['必要があります','N3','有必要……','动词辞书形＋必要がある／名词＋の＋必要がある','表示从客观情况或规则来看有采取某动作的必要；语气较客观。'],['たうえで','N2','先……之后再……；在……基础上','动词た形＋うえで／名词＋の＋うえで','强调先完成前项，再以此前提进行后项。'],['ないか','N3','是否……；有没有……','普通形＋か（此处为ない形＋か）','嵌入句中构成间接疑问，例如「問題がないか確認する」。'],['場合は','N3','如果……；在……情况下','动词普通形／名词＋の場合は','提出假设条件或特定情形，后面说明对应处理。'],['ことが大切','N3','做……很重要','动词辞书形＋ことが大切','「こと」将动作名词化，再对其重要性作评价。'],['てください','N5','请……','动词て形＋ください','礼貌请求或指示；商务场景可按语气改为お願いいたします。'],['予定どおり','N2','按计划；如期','名词＋どおり（に）','表示实际情况与预定、标准一致。']];
+const FALLBACK={'近年':['きんねん','近年来','名词'],'働き方':['はたらきかた','工作方式','名词'],'対する':['たいする','针对；对于','动词'],'考え方':['かんがえかた','看法；思考方式','名词'],'大きく':['おおきく','大幅地','い形容词连用形','大きい'],'変わって':['かわって','发生变化；改变','动词て形','変わる'],'以前':['いぜん','以前','名词/副词'],'会社':['かいしゃ','公司','名词'],'毎日':['まいにち','每天','名词/副词'],'出勤し':['しゅっきんし','出勤；上班','动词连用形','出勤する'],'決められた':['きめられた','被规定的','动词被动形','決める'],'時間':['じかん','时间','名词'],'働く':['はたらく','工作','五段动词'],'一般的':['いっぱんてき','普遍的；一般的','な形容词'],'インターネット':['インターネット','互联网','名词'],'普及':['ふきゅう','普及','名词/サ变动词'],'自宅':['じたく','自己家；家中','名词'],'外出先':['がいしゅつさき','外出地点','名词'],'仕事':['しごと','工作','名词'],'できる':['できる','能够；可以','一段动词'],'増えて':['ふえて','增加','动词て形','増える'],'このような':['このような','这样的','连体词'],'通勤時間':['つうきんじかん','通勤时间','名词'],'減らせる':['へらせる','能够减少','动词可能形','減らす'],'点':['てん','方面；一点','名词'],'便利':['べんり','方便','な形容词'],'一方':['いっぽう','另一方面','接续词/名词'],'私生活':['しせいかつ','私人生活','名词'],'区別':['くべつ','区别；区分','名词/サ变动词'],'つきにくく':['つきにくく','难以形成；不容易区分','い形容词连用形','つきにくい'],'終わって':['おわって','结束之后','动词て形','終わる'],'なかなか':['なかなか','怎么也；很难','副词'],'休めない':['やすめない','不能休息','动词可能否定形','休む'],'問題':['もんだい','问题','名词'],'大切':['たいせつ','重要','な形容词'],'自由':['じゆう','自由','名词/な形容词'],'取り入れる':['とりいれる','引入；采用','一段动词'],'自体':['じたい','本身','名词'],'自分':['じぶん','自己','名词'],'合った':['あった','适合的','动词过去形','合う'],'見つけ':['みつけ','找到','动词连用形','見つける'],'生活':['せいかつ','生活','名词/サ变动词'],'バランス':['バランス','平衡','名词'],'保つ':['たもつ','保持','五段动词'],'今日':['きょう','今天','名词'],'昨日':['きのう','昨天','名词'],'一昨日':['おととい','前天','名词'],'明日':['あした','明天','名词'],'大人':['おとな','大人；成年人','名词'],'今年':['ことし','今年','名词'],'去年':['きょねん','去年','名词'],'来年':['らいねん','明年','名词'],'日本語':['にほんご','日语','名词'],'日本':['にほん','日本','名词'],'会社':['かいしゃ','公司','名词'],'社会':['しゃかい','社会','名词'],'人間':['にんげん','人类；人','名词'],'一人':['ひとり','一个人；独自','名词'],'二人':['ふたり','两个人','名词'],'今後':['こんご','今后','名词'],'業務':['ぎょうむ','业务','名词'],'改めて':['あらためて','重新；再次','副词'],'確認':['かくにん','确认；核实','名词/サ变动词'],'必要':['ひつよう','必要','名词/な形容词'],'担当者':['たんとうしゃ','负责人','名词'],'作業':['さぎょう','作业；工作','名词/サ变动词'],'説明':['せつめい','说明；解释','名词/サ变动词'],'問題':['もんだい','问题','名词'],'予定':['よてい','计划；预定','名词'],'報告':['ほうこく','报告；汇报','名词/サ变动词'],'上司':['じょうし','上司','名词'],'大切':['たいせつ','重要','な形容词'],'場合':['ばあい','情况；场合','名词'],'内容':['ないよう','内容','名词'],'早め':['はやめ','尽早；提前一些','名词/副词'],'進む':['すすむ','前进；进展','五段动词'],'新しい':['あたらしい','新的','い形容词'],'について':['について','关于','语法'],'たうえで':['たうえで','在……之后；在……基础上','语法'],'場合は':['ばあいは','如果……；在……情况下','语法'],'てください':['てください','请……','语法'],'ことが大切':['ことがたいせつ','做……很重要','语法']};
+const GRAMMAR=[
+['について','N3','关于……；以……为主题','名词＋について','用于说明、讨论、确认、调查的主题。常见于「について説明する／確認する／話し合う」。'],
+['に対して','N3','对于……；对……采取某种态度或动作','名词＋に対して','指出动作、态度或评价所指向的对象；也可表示前后对比。'],
+['に対する','N3','针对……的；对于……的','名词＋に対する＋名词','「に対して」的连体修饰形式，后面接名词。'],
+['にとって','N3','对……来说','名词＋にとって','从某人的立场或角度评价事物，后面常接评价。'],
+['によって','N3','由于……；根据……；通过……','名词＋によって','可表示原因、手段、依据或因人/情况不同而异，需结合谓语判断。'],
+['により','N2','由于……；通过……；依据……','名词＋により','「によって」较正式的表达，常见于书面语、公告和商务文书。'],
+['に関して','N2','关于……；有关……','名词＋に関して','较正式地限定讨论范围，常见于说明、通知、报告。'],
+['に関する','N2','关于……的','名词＋に関する＋名词','作连体修饰，后面必须接名词。'],
+['に基づいて','N2','基于……；按照……','名词＋に基づいて','表示以资料、事实、规则或方针作为判断和行动的依据。'],
+['に応じて','N2','根据……；按照……作相应变化','名词＋に応じて','强调根据条件、需求、程度作出相应调整。'],
+['に伴って','N2','随着……；伴随……','名词／动词辞书形＋に伴って','前项变化时，后项也随之发生变化；常用于客观变化。'],
+['につれて','N2','随着……逐渐……','动词辞书形／名词＋につれて','表示两种变化同步推进，后项常是渐进变化。'],
+['にしたがって','N2','随着……；按照……','动词辞书形／名词＋にしたがって','可表示变化同步，也可表示遵照规则、指示，需结合语境。'],
+['を通じて','N2','通过……；整个……期间','名词＋を通じて','表示媒介、渠道或贯穿某段期间。'],
+['を通して','N2','通过……；在整个……期间','名词＋を通して','与「を通じて」相近，强调媒介或全过程。'],
+['として','N3','作为……；以……身份','名词＋として','说明身份、资格、立场或功能。'],
+['一方で','N2','另一方面；与此同时','普通形＋一方で','呈现同一对象的另一面，或并列两个不同趋势。'],
+['ではなく','N3','不是……而是……','名词／普通形＋のではなく','否定前项并突出后项；常用于说明真正重要的不是A而是B。'],
+['こと自体','N2','……这件事本身','动词辞书形／名词＋自体','将某行为或事物本身作为讨论焦点，常与「ではなく」等搭配。'],
+['反面','N2','另一方面；与优点相对的一面','普通形／名词である＋反面','强调同一事物同时存在的相反特点。'],
+['ものの','N2','虽然……但是……','普通形＋ものの','承认前项事实，但后项出现与预期不同的结果；书面语较多。'],
+['とはいえ','N2','虽说……；话虽如此','句子＋とはいえ','承认前项后，对其作限制、补充或转折。'],
+['だけでなく','N3','不仅……而且……','名词／普通形＋だけでなく','追加同类或更进一步的信息，常与「も」呼应。'],
+['ばかりでなく','N2','不仅……而且……','普通形／名词＋ばかりでなく','比「だけでなく」稍正式，后项常补充更重要的信息。'],
+['に限らず','N2','不限于……；不仅……','名词＋に限らず','表示范围不只限于前项。'],
+['にすぎない','N2','只不过是……；仅仅……','名词／普通形＋にすぎない','说话人有意降低前项的程度或价值。'],
+['わけではない','N2','并不是说……；并非全部……','普通形＋わけではない','部分否定或纠正误解，不等于完全否定。'],
+['わけがない','N2','不可能……；绝不会……','普通形＋わけがない','根据常识或情况作强烈否定判断。'],
+['はずだ','N3','按理应该……；想必……','普通形＋はずだ','根据已知信息作出有依据的推测。'],
+['に違いない','N2','一定是……；肯定……','普通形／名词＋に違いない','说话人有较强把握的推断。'],
+['可能性がある','N2','有……的可能性','动词普通形／名词の＋可能性がある','客观指出某种情况可能发生。'],
+['おそれがある','N2','有……的危险／可能令人担忧','动词辞书形／名词の＋おそれがある','多用于负面结果，常见于新闻、公告和正式说明。'],
+['たびに','N3','每当……就……','动词辞书形／名词の＋たびに','表示每次发生前项，后项都会发生。'],
+['うちに','N3','趁着……；在……过程中','动词辞书形／ない形／ている＋うちに','强调某状态持续期间采取行动，或期间内发生变化。'],
+['最中に','N3','正在……的时候','动词ている／名词の＋最中に','强调某动作或事件正在进行时发生另一件事。'],
+['て以来','N2','自从……以来','动词て形＋以来','表示从某个过去节点开始，状态持续到现在。'],
+['てくる','N3','逐渐……起来；变化延续至今','动词て形＋くる','表示变化从过去发展到现在，或动作朝说话人方向而来；需结合语境区分。'],
+['ようになる','N3','变得能够……；逐渐形成某种状态','动词辞书形／ない形＋ようになる','表示能力、习惯或状态发生变化。'],
+['にくくなる','N3','变得难以……','动词ます形去ます＋にくくなる','「にくい」表示难以做某事，「なる」表示状态变化。'],
+['ても','N3','即使……也……；即便……','动词て形／い形容词くて／な形容词・名词でも','表示让步，后项结果不受前项影响。'],
+['という点で','N2','从……这一点来看','普通形／名词＋という点で','从某个具体方面或评价标准进行限定说明。'],
+['たばかり','N3','刚刚……','动词た形＋ばかり','强调说话人认为动作刚完成，不一定是客观上很短时间。'],
+['たところ','N3','刚一……就……；做了……后发现……','动词た形＋ところ','描述动作完成后出现的结果或新发现。'],
+['たうえで','N2','先……之后再……；在……基础上','动词た形＋うえで／名词の＋うえで','先完成前项，再进行后项；强调顺序或前提。'],
+['ない限り','N2','只要不……就……；除非……否则……','动词ない形＋限り','设定后项成立的必要条件。'],
+['ないことには','N2','如果不……就无法……','动词ない形＋ことには','强调必须先满足前项条件，后项才可能成立。'],
+['ことになる','N3','决定……；结果变成……','动词辞书形／ない形＋ことになる','常表示外部决定、安排或客观结果，不一定是说话人主动决定。'],
+['ことにする','N3','决定……','动词辞书形／ない形＋ことにする','表示说话人自己作出的决定。'],
+['ことがある','N3','有时会……；曾经……','动词辞书形／た形＋ことがある','辞书形表示有时发生；た形表示经历，需区分。'],
+['ことができる','N4','能够……；可以……','动词辞书形＋ことができる','表示能力或许可，较正式地表达可能。'],
+['ことが大切','N3','做……很重要','动词辞书形＋ことが大切','「こと」将动作名词化，再对其重要性作评价。'],
+['ことだ','基础语法','……这件事；关键在于……','普通形＋ことだ','将前面的动作或状态名词化，再作判断或强调；需结合前后文区分其他「ことだ」用法。'],
+['場合は','N3','如果……；在……情况下','动词普通形／名词の＋場合は','提出假设条件或特定情形，后面说明对应处理。'],
+['かどうか','N3','是否……','普通形＋かどうか','构成间接的是非疑问，常与「確認する／分からない」搭配。'],
+['ないか','N3','是否没有……；有没有……','ない形＋か','常嵌入「確認する、調べる、聞く」等动词前，构成间接疑问。'],
+['てしまう','N4','做完……；不小心／遗憾地……','动词て形＋しまう','可表示动作彻底完成，也可表达遗憾、意外。'],
+['ておく','N4','事先做好……；暂且保持……','动词て形＋おく','表示为之后做准备，或暂时维持某状态。'],
+['てある','N4','已经……好了（人为结果状态）','他动词て形＋ある','强调某人有意完成动作后留下的状态。'],
+['ている','N5','正在……；持续……；结果状态','动词て形＋いる','根据动词类型和语境判断进行、习惯、持续或结果状态。'],
+['てください','N5','请……','动词て形＋ください','礼貌请求或指示；商务场景需结合上下级关系调整语气。'],
+['必要があります','N3','有必要……','动词辞书形＋必要がある／名词の＋必要がある','表示从情况、规则或目标来看有采取某动作的必要。'],
+['予定どおり','N2','按计划；如期','名词＋どおり（に）','表示实际情况与预定、标准一致。']
+];
 let tokenizerReady=false,tokenizerFailed=false,tokenizerWorker=null,tokenizerPromise=null,sentences=[],tokensBySentence=[],current=0,voices=[];
 const workerJobs=new Map();let workerJobId=0;
 function setStatus(t,kind=''){ $('engineStatus').innerHTML=(kind==='error'?'<span style="color:#a33">':'')+esc(t)+(kind==='error'?'</span>':''); }
@@ -44,7 +107,7 @@ function initTokenizer(){
   return tokenizerPromise;
 }
 function splitSentences(t){return t.split(/(?<=[。！？!?])/).map(x=>x.trim()).filter(Boolean)}
-function fallbackTokens(s){let out=[];const keys=Object.keys(FALLBACK).filter(k=>!['について','たうえで','場合は','てください','ことが大切'].includes(k)).sort((a,b)=>b.length-a.length);let i=0;while(i<s.length){let hit=keys.find(k=>s.startsWith(k,i));if(hit){let d=FALLBACK[hit];out.push({surface_form:hit,reading:d[0].toUpperCase(),basic_form:hit,pos:d[2],word_type:'KNOWN'});i+=hit.length;}else{let c=s[i];out.push({surface_form:c,reading:/[ぁ-んァ-ンー]/.test(c)?c:'',basic_form:c,pos:/[一-龯]/.test(c)?'未识别汉字':'其他',word_type:'UNKNOWN'});i++;}}return out;}
+function fallbackTokens(s){let out=[];const keys=Object.keys(FALLBACK).filter(k=>!['について','たうえで','場合は','てください','ことが大切'].includes(k)).sort((a,b)=>b.length-a.length);let i=0;while(i<s.length){let hit=keys.find(k=>s.startsWith(k,i));if(hit){let d=FALLBACK[hit];out.push({surface_form:hit,reading:d[0].toUpperCase(),basic_form:d[3]||hit,pos:d[2],word_type:'KNOWN'});i+=hit.length;}else{let c=s[i];out.push({surface_form:c,reading:/[ぁ-んァ-ンー]/.test(c)?c:'',basic_form:c,pos:/[一-龯]/.test(c)?'未识别汉字':'其他',word_type:'UNKNOWN'});i++;}}return out;}
 function normalizeTokens(tokens){
   const keys=Object.keys(FALLBACK).filter(k=>!['について','たうえで','場合は','てください','ことが大切'].includes(k)).sort((a,b)=>b.length-a.length);
   const out=[];
@@ -64,11 +127,35 @@ function normalizeTokens(tokens){
     const surface=best||String(first.surface_form);
     const dict=FALLBACK[surface];
     if(dict){
-      out.push({...first,surface_form:surface,reading:dict[0],basic_form:surface,pos:dict[2],word_type:'KNOWN'});
+      out.push({...first,surface_form:surface,reading:dict[0],basic_form:dict[3]||surface,pos:dict[2],word_type:'KNOWN'});
       i=best?bestEnd+1:i+1;
     }else{out.push(first);i++;}
   }
-  return out;
+  // 通用复合词修复：不依赖某篇文章的专用词表。合并连续汉字词素，以及「动词连用形＋方」等常见构词形式。
+  const merged=[];
+  const kanjiOnly=x=>/^[一-龯々〆ヵヶ]+$/.test(String(x||''));
+  const blockedPos=x=>/助詞|助動詞|記号|接続詞|particle/i.test(String(x||''));
+  const lexicalSuffix=/^(方|化|的|性|者|家|員|力|感|率|費|代|先|中|外|内|前|後|上|下|用|向け|向き|間|別|型|式|制度|関係)$/;
+  for(const t of out){
+    const prev=merged[merged.length-1];
+    if(prev){
+      const a=String(prev.surface_form||''),b=String(t.surface_form||'');
+      const contiguous=a&&b&&!/[、。，．！？!?「」『』（）()・…\s]/.test(a+b);
+      const kanjiCompound=kanjiOnly(a)&&kanjiOnly(b)&&a.length<=4&&b.length<=4;
+      const suffixCompound=lexicalSuffix.test(b)&&!blockedPos(t.pos)&&!blockedPos(prev.pos)&&a.length>0;
+      const verbStemPlusKata=b==='方'&&/[ぁ-ん]$/.test(a);
+      if(contiguous&&(kanjiCompound||suffixCompound||verbStemPlusKata)){
+        prev.surface_form=a+b;
+        prev.basic_form=prev.surface_form;
+        prev.pos='复合名词';
+        prev.reading=''; // 不拼接词素读音，避免把复合词的音读、训读或连浊读错。
+        prev.word_type='COMPOUND';
+        continue;
+      }
+    }
+    merged.push({...t});
+  }
+  return merged;
 }
 function getTokens(s){
   if(!tokenizerReady||!tokenizerWorker)return Promise.resolve(normalizeTokens(fallbackTokens(s)));
@@ -77,9 +164,39 @@ function getTokens(s){
 function tokenReading(t){if(t.reading&&t.reading!=='*')return t.reading.replace(/[ァ-ン]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60));return /^[ぁ-んァ-ンー]+$/.test(t.surface_form)?t.surface_form:''}
 function tokenHTML(t){const w=t.surface_form,r=tokenReading(t);if(!/[一-龯]/.test(w)||!r||r===w)return esc(w);return `<ruby>${esc(w)}<rt>${esc(r)}</rt></ruby>`}
 function renderJP(ts,show){return ts.map(t=>show?tokenHTML(t):esc(t.surface_form)).join('')}
-function hits(s){return GRAMMAR.filter(g=>s.includes(g[0]))}
+function grammarHit(s,g){
+  if(s.includes(g[0]))return true;
+  const forms={
+    'てくる':/てきた|てきて|てくる|てきます|てきました/,
+    'ようになる':/ようにな(る|り|っ|った|ります|りました)/,
+    'にくくなる':/にくくな(る|り|っ|った|ります|りました)/,
+    'ても':/ても/,
+    '必要があります':/必要がありま/,
+    'ことが大切':/ことが大切/,
+    'たうえで':/た上で|たうえで/,
+    '場合は':/場合(に)?は/,
+    'ことになる':/ことにな(る|り|っ|った|ります|りました)/,
+    'ことにする':/ことに(す|し|しよう|しました)/,
+    'ている':/てい(る|た|ます|ました)|でい(る|た|ます|ました)/,
+    'てしまう':/てしま(う|い|った|います)|ちゃ(う|った)/
+  };
+  return !!(forms[g[0]]&&forms[g[0]].test(s));
+}
+function hits(s){return GRAMMAR.filter(g=>grammarHit(s,g))}
 function localTranslation(s,ts){let known=[];for(const [w,d] of Object.entries(FALLBACK)){if(s.includes(w)&&!['について','たうえで','場合は','てください','ことが大切'].includes(w))known.push(w+'：'+d[1]);}let gs=hits(s).map(g=>g[0]+'：'+g[2]);return [...known,...gs].join('；')||'本地词典未覆盖足够内容；建议启用 AI 深度解析或核对词典。';}
-function structure(s){let parts=[];if(s.includes('は'))parts.push('主题提示：は 标记谈话主题/对比项');if(s.includes('が'))parts.push('が 标记主语或焦点（需结合上下文）');if(s.includes('を'))parts.push('を 常标记动作对象');if(s.includes('に'))parts.push('に 可能表示对象、到达点、时间或存在位置');if(s.includes('で'))parts.push('で 可能表示动作场所、手段或原因');if(s.includes('について'))parts.push('主题：について');if(s.includes('たうえで'))parts.push('先行动作＋后续动作');if(s.includes('場合'))parts.push('条件/情形设定');return parts.join('；')||'按词性、助词和谓语关系理解；请结合上下文确认省略成分。';}
+function structure(s,ts=[]){
+  const parts=[];
+  const particleInfo={'は':'提示主题，也可表示对比','が':'标记主语或焦点；也可用于能力、好恶等对象','を':'标记动作对象，也可标记经过的场所/路径','に':'可标记时间、到达点、对象、存在位置或变化结果','で':'可标记动作场所、手段、材料或原因','と':'可表示共同对象、引用内容或并列','も':'表示追加、类同或强调','から':'表示起点、来源或原因','まで':'表示终点或范围界限','へ':'表示移动方向','の':'连接名词修饰，也可使前项名词化','より':'表示比较基准或起点','や':'列举代表性项目','だけ':'限定范围','しか':'与否定呼应，表示仅有'};
+  const particles=[...new Set((ts||[]).filter(t=>t&&String(t.pos||'').includes('助詞')).map(t=>t.surface_form).filter(x=>particleInfo[x]))];
+  if(particles.length)parts.push('助词功能：'+particles.map(p=>p+'（'+particleInfo[p]+'）').join('；'));
+  if(/てきた|てきて|てくる/.test(s))parts.push('补助动词「くる」：表示变化或动作从过去延续、发展到现在（需结合动词语义判断）');
+  if(/ようにな/.test(s))parts.push('「ようになる」：表示能力、习惯或状态逐渐发生变化');
+  if(/こと(自体)?/.test(s))parts.push('形式名词「こと」：将前面的动作或句子内容名词化');
+  if(/ではなく|じゃなく/.test(s))parts.push('否定前项并突出后项，形成「不是A而是B」的对比结构');
+  if(/ている|でいる/.test(s))parts.push('「ている」：根据动词和语境表示动作进行、习惯或结果状态');
+  if(!parts.length)parts.push('结合词性、助词、修饰语与句末谓语判断句子结构；省略的主语需结合上下文确认。');
+  return parts.join('；');
+}
 
 let aiData = null;
 function currentSentenceData(i){return aiData && Array.isArray(aiData.sentences) ? aiData.sentences[i] || {} : {};}
@@ -94,24 +211,42 @@ function renderAll(){
     const gs=Array.isArray(ai.grammar)?ai.grammar:[];
     const translation=ai.translation || localTranslation(s,ts);
     const grammarHtml=gs.length ? `<details class="hint"><summary><b>AI 语法解释（${gs.length} 项）</b></summary>${gs.map(g=>`<p><b>${esc(g.pattern||'语法点')}</b>（${esc(g.level||'级别待确认')}）<br>${esc(g.explanation||'')}<br><span class="note">接续：${esc(g.connection||'请结合原文确认')}</span></p>`).join('')}</details>` : '';
-    const struct=ai.structure || structure(s);
+    const struct=ai.structure || structure(s,ts);
     return `<article class="sentence"><div class="sentence-head"><span class="note">第 ${i+1} 句</span>${gs.map(g=>`<span class="pill">${esc(g.pattern||'语法')}</span>`).join('')}<button onclick="playSentence(${i})">朗读本句</button></div><div class="jp ${showRuby?'':'hide-ruby'}">${renderJP(ts,showRuby)}</div>${showZh?`<div class="zh"><b>中文：</b>${esc(translation)}</div>`:''}<div class="struct"><b>句子结构：</b>${esc(struct)}</div>${grammarHtml}</article>`;
   }).join('');
-  const allTokens=tokensBySentence.flat().filter(t=>t.surface_form.trim()&&!/^[、。，．！？!?「」『』（）()・…]+$/.test(t.surface_form));
-  const aiVocab=(aiData?.sentences||[]).flatMap(x=>Array.isArray(x.vocabulary)?x.vocabulary:[]);
+  const allTokens=tokensBySentence.flatMap((arr,si)=>arr.filter(t=>t.surface_form.trim()&&!/^[、。，．！？!?「」『』（）()・…]+$/.test(t.surface_form)).map(t=>({...t,_sentenceIndex:si})));
+  const aiVocab=(aiData?.sentences||[]).flatMap((x,si)=>(Array.isArray(x.vocabulary)?x.vocabulary:[]).map(v=>({...v,_sentenceIndex:si}))).map(v=>({
+    ...v, word:String(v.word||v.surface||v.term||v.text||'').trim(),
+    reading:v.reading||v.kana||v.furigana||'',
+    base_form:v.base_form||v.baseForm||v.dictionary_form||v.lemma||'',
+    meaning:v.meaning||v.translation||v.definition||'',
+    pos:v.pos||v.part_of_speech||v.partOfSpeech||''
+  })).filter(v=>v.word);
   const aiByWord=new Map(aiVocab.map(v=>[v.word,v]));
-  const tokenMap=new Map(allTokens.map(t=>[t.surface_form,t]));
-  // AI-identified complete words are included even if the local tokenizer did not emit the same boundary.
-  const vocabKeys=[...new Set([...aiByWord.keys(),...tokenMap.keys()])];
-  $('vocabOut').innerHTML=vocabKeys.length?`<div class="note">AI 词汇结果优先；AI 识别的完整词优先于本地分词边界。未覆盖项目显示本地词典信息。</div>${vocabKeys.map(word=>{
-    const t=tokenMap.get(word)||{surface_form:word,basic_form:word,pos:'AI 识别'};
+  const aiWordsBySentence=new Map();
+  for(const v of aiVocab){const arr=aiWordsBySentence.get(v._sentenceIndex)||[];arr.push(v.word);aiWordsBySentence.set(v._sentenceIndex,arr);}
+  // Hide local morphemes already covered by a complete AI lexical unit in the same sentence.
+  const localOnlyTokens=allTokens.filter(t=>!(aiWordsBySentence.get(t._sentenceIndex)||[]).some(w=>w!==t.surface_form&&w.includes(t.surface_form)));
+  const tokenMap=new Map(localOnlyTokens.map(t=>[t.surface_form,t]));
+  // AI complete lexical units take precedence; local morphology fills only uncovered gaps.
+  const vocabKeys=[...new Set([...aiByWord.keys(),...tokenMap.keys()])].sort((a,b)=>{
+    const raw=$('source').value;const ia=raw.indexOf(a),ib=raw.indexOf(b);return (ia<0?Number.MAX_SAFE_INTEGER:ia)-(ib<0?Number.MAX_SAFE_INTEGER:ib);
+  });
+  $('vocabOut').innerHTML=vocabKeys.length?`<div class=\"note\">优先采用 AI 识别的完整词汇；AI 未覆盖时使用本地词典。AI 识别完整词汇优先；本地形态分析补充词性、活用与词汇边界。</div>${vocabKeys.map(word=>{
+    const t=tokenMap.get(word)||{surface_form:word,basic_form:word,pos:'词性待确认'};
     const v=aiByWord.get(word), f=FALLBACK[word], r=v?.reading||f?.[0]||tokenReading(t);
-    return `<div class="card"><div class="row between"><b class="jp" style="font-size:18px">${esc(word)}</b><span class="pill">${esc(v?.pos||t.pos||'词性待确认')}</span></div><div>读音：<b>${esc(r||'需结合上下文确认')}</b></div><div>基本形：${esc(v?.base_form||t.basic_form||word)}</div><div>词义：${esc(v?.meaning||f?.[1]||'AI 未提供，请结合上下文确认')}</div></div>`;
+    const base=v?.base_form||f?.[3]||t.basic_form||word;
+    const pos=v?.pos||f?.[2]||t.pos||'词性待确认';
+    const meaning=v?.meaning||f?.[1]||'本地词典未覆盖，建议结合上下文确认';
+    return `<div class=\"card\"><div class=\"row between\"><b class=\"jp\" style=\"font-size:18px\">${esc(word)}</b><span class=\"pill\">${esc(pos)}</span></div><div>读音：<b>${esc(r||'需结合上下文确认')}</b></div><div>基本形：${esc(base)}</div><div>词义：${esc(meaning)}</div></div>`;
   }).join('')}`:'未识别到词汇。';
-  const aiGrammar=(aiData?.sentences||[]).flatMap(x=>Array.isArray(x.grammar)?x.grammar:[]);
+  const aiGrammar=(aiData?.sentences||[]).flatMap((x,i)=>(Array.isArray(x.grammar)?x.grammar:[]).map(g=>({...g,sourceSentence:sentences[i]||''})));
   const localGs=[...new Map(sentences.flatMap(hits).map(g=>[g[0],g])).values()];
-  const grammarCards=aiGrammar.length?aiGrammar.map(g=>`<div class="card"><h3>${esc(g.pattern||'语法点')} <span class="pill">${esc(g.level||'级别待确认')}</span></h3><p><b>含义与语感：</b>${esc(g.explanation||'')}</p><p><b>接续：</b>${esc(g.connection||'请结合上下文确认')}</p><p><b>原文：</b>${esc(g.example||'')}</p></div>`).join(''):localGs.map(g=>`<div class="card"><h3>${esc(g[0])} <span class="pill">JLPT ${g[1]}</span></h3><p><b>核心意思：</b>${esc(g[2])}</p><p><b>接续：</b>${esc(g[3])}</p><p><b>用法：</b>${esc(g[4])}</p></div>`).join('');
-  $('grammarOut').innerHTML=grammarCards||'未匹配到语法点。启用 AI 分析后可补充语法解释。';
+  const aiCards=aiGrammar.map(g=>`<div class="card"><h3>${esc(g.pattern||'语法点')} <span class="pill">${esc(g.level||'级别待确认')}</span></h3><p><b>含义与语感：</b>${esc(g.explanation||g.meaning||'')}</p><p><b>接续：</b>${esc(g.connection||'请结合上下文确认')}</p><p><b>原文：</b>${esc(g.example||g.sourceSentence||'')}</p></div>`);
+  const aiPatterns=new Set(aiGrammar.map(g=>String(g.pattern||'').replace(/\s/g,'')));
+  const localCards=localGs.filter(g=>!aiPatterns.has(g[0].replace(/\s/g,''))).map(g=>`<div class="card"><h3>${esc(g[0])} <span class="pill">JLPT ${g[1]}</span></h3><p><b>核心意思：</b>${esc(g[2])}</p><p><b>接续：</b>${esc(g[3])}</p><p><b>用法与语感：</b>${esc(g[4])}</p></div>`);
+  const structureCards=sentences.map((sentence,i)=>`<div class="card"><h3>第 ${i+1} 句：句子结构与助词</h3><p>${esc((currentSentenceData(i).structure||structure(sentence,tokensBySentence[i]||[])))}</p></div>`);
+  $('grammarOut').innerHTML=(aiCards.concat(localCards).join('')||'<div class="warn">暂未识别到明确的固定 JLPT 句型。下面仍提供句子结构、助词功能和谓语关系；这不代表句子没有语法。</div>')+structureCards.join('');
   renderListen();
 }
 async function aiAnalyze(){
