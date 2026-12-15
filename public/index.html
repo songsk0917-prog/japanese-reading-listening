@@ -3,7 +3,7 @@
 <style>
 :root{--bg:#f4f6fa;--panel:#fff;--ink:#202b3c;--muted:#68778b;--line:#e1e7ef;--blue:#315f9d;--soft:#edf3fb;--green:#eaf6ef;--amber:#fff5df;--red:#fff0ef}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif}header{background:#fff;border-bottom:1px solid var(--line);padding:18px max(16px,calc((100% - 1180px)/2))}h1{font-size:23px;margin:0}header p{margin:3px 0 0;color:var(--muted);font-size:13px}main{max-width:1180px;margin:22px auto;padding:0 15px 50px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}h2{font-size:18px;margin:0 0 12px}h3{font-size:15px;margin:0 0 7px}textarea{width:100%;min-height:150px;border:1px solid #cbd5e1;border-radius:10px;padding:12px;font:16px/1.8 inherit;resize:vertical}button,select,input{font:inherit}button,select{border:1px solid #cbd5e1;background:#fff;color:var(--ink);border-radius:9px;padding:8px 11px}button{cursor:pointer}button.primary{background:var(--blue);color:#fff;border-color:var(--blue)}button:disabled{opacity:.5;cursor:wait}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}.muted,.note{font-size:13px;color:var(--muted)}.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}.tabs button.active{background:var(--soft);border-color:#9db5d5;color:#214e86}.tab{display:none}.tab.active{display:block}.pill{display:inline-block;border-radius:20px;background:var(--soft);color:#315f9d;padding:1px 8px;font-size:12px;margin:2px 4px 2px 0}.sentence{padding:15px 0;border-bottom:1px solid var(--line)}.sentence:last-child{border:0}.jp{font-size:21px;line-height:2.5;overflow-wrap:anywhere}.jp ruby{ruby-position:over}rt{font-size:11px;color:#60738e}.zh{margin-top:7px;color:#34465e}.card{border:1px solid var(--line);border-radius:11px;padding:13px;margin:9px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.hint{background:var(--soft);border-radius:9px;padding:10px 12px;margin-top:8px}.warn{background:var(--amber);border-radius:9px;padding:10px 12px;font-size:13px}.good{background:var(--green);border-radius:9px;padding:10px 12px;font-size:13px}.error{background:var(--red);border-radius:9px;padding:10px 12px;font-size:13px}.word{display:inline-block;border:1px solid var(--line);border-radius:8px;padding:3px 7px;margin:3px}.word b{font-size:15px}.word small{display:block;color:var(--muted)}table{width:100%;border-collapse:collapse}td,th{text-align:left;border-bottom:1px solid var(--line);padding:9px 7px;vertical-align:top}th{font-size:13px;color:var(--muted)}.status{font-size:13px;color:var(--muted);margin-top:8px}.field{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.field label{font-size:13px;color:var(--muted)}input[type=range]{max-width:130px}.toggle{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--muted)}.sentence-head{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.struct{font-size:13px;color:var(--muted);margin-top:5px}.hide-ruby rt{visibility:hidden}.listen-line{padding:14px 12px;border-bottom:1px solid var(--line);border-radius:9px}.listen-line.active{background:var(--soft);outline:1px solid #9db5d5}.listen-line .listen-jp{font-size:21px;line-height:2.5;overflow-wrap:anywhere}.listen-line .listen-zh{margin-top:7px;color:#34465e}.listen-line .listen-meta{font-size:12px;color:var(--muted);margin-bottom:4px}.footer{font-size:12px;color:var(--muted)}.study-word{border-left:4px solid #9db5d5}.study-word .word-title{font-size:19px;font-weight:700}.study-meta{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.study-label{font-size:12px;color:var(--muted);min-width:66px;display:inline-block}.sentence-group{margin:14px 0 18px;padding:12px;border:1px solid var(--line);border-radius:12px}.sentence-group h3{margin-bottom:8px}.grammar-card{border-left:4px solid #b7c9df}.favorite-tools{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.record-note{font-size:12px;color:var(--muted)}@media(max-width:700px){main{padding:0 10px 35px}.panel{padding:14px}.grid{grid-template-columns:1fr}.jp{font-size:19px}}
 </style></head><body>
-<header><h1>日语精读与听力学习室 <span class="pill">V5.2 通用分析引擎</span></h1><p>JLPT N3–N1 · AI 共享分析 · 逐句精读 · 词汇语法 · 听力训练</p></header>
+<header><h1>日语精读与听力学习室 <span class="pill">V5.3 修复版通用分析引擎</span></h1><p>JLPT N3–N1 · AI 共享分析 · 逐句精读 · 词汇语法 · 听力训练</p></header>
 <main>
 <section class="panel"><h2>① 输入学习材料</h2><textarea id="source" placeholder="粘贴日语文章、工作邮件、新闻或教材内容……">今後の業務について、改めて確認する必要があります。
 新しい担当者に作業内容を説明したうえで、問題がないか確認してください。
@@ -17,7 +17,7 @@
 <div class="tab" id="listening"><h2>听力与跟读</h2><div class="grid"><div class="card"><h3>朗读者与语速</h3><div class="field"><label>日语声音</label><select id="voice" style="min-width:190px;max-width:100%"><option>正在读取系统语音……</option></select><button id="refreshVoices">刷新</button></div><div class="row" style="margin-top:9px"><label class="muted">语速</label><select id="rate"><option value="0.65">0.65× 慢速</option><option value="0.8">0.8×</option><option value="0.9">0.9×</option><option value="1" selected>1.0× 标准</option><option value="1.1">1.1×</option><option value="1.2">1.2×</option></select><label class="muted">音调</label><input id="pitch" type="range" min="0.7" max="1.3" step="0.1" value="1"><span id="pitchVal" class="note">1.0</span></div><button id="previewVoice" style="margin-top:9px">试听声音</button></div><div class="card"><h3>播放控制</h3><div class="row"><button id="play" class="primary">▶ 播放全文</button><button id="playOne">播放当前句</button><button id="pause">暂停</button><button id="resume">继续</button><button id="stop">停止</button></div><div class="row" style="margin-top:9px"><button id="prev">上一句</button><button id="next">下一句</button><label class="toggle"><input id="blind" type="checkbox"> 盲听（隐藏原文）</label></div></div></div><div class="row" style="margin-top:12px"><label class="toggle"><input id="listenShowFurigana" type="checkbox" checked> 听力全文显示假名</label><label class="toggle"><input id="listenShowZh" type="checkbox" checked> 听力全文显示中文</label></div><div class="card"><h3>逐句跟读与发音评估</h3><p class="note">网页不收集音频片段、不上传录音文件、不保存声音；仅在当前练习中使用麦克风。评估后释放麦克风，只保存日期、句子、文字匹配参考分和建议。浏览器语音识别可能由浏览器/系统服务处理，具体按其隐私政策。</p><div class="row"><button id="recordStart" class="primary">● 开始录音</button><button id="recordStop" disabled>结束录音并评估</button><button id="recordDiscard">放弃本次录音</button></div><div id="recordStatus" class="status">等待录音。需要允许浏览器使用麦克风。</div><div id="recordResult"></div></div><div id="listenText" style="margin-top:12px"></div><div id="listenStatus" class="status">语音来自当前设备/浏览器。可用声音数量和质量因设备而异。</div></div>
 <div class="tab" id="favorites"><h2>我的词汇收藏</h2><p class="note">收藏保存在当前浏览器本地，不会上传。清理浏览器网站数据可能导致收藏丢失。</p><div class="favorite-tools"><button id="reviewFavorites">开始记忆测试</button><button id="showAllFavorites">显示全部收藏</button><label class="toggle">排序 <select id="favoriteSort"><option value="date">最近收藏</option><option value="level">JLPT 等级</option><option value="kana">词汇顺序</option></select></label><label class="toggle">等级 <select id="favoriteLevel"><option value="all">全部等级</option><option>N1</option><option>N2</option><option>N3</option><option>N4</option><option>N5</option><option value="unknown">待确认</option></select></label></div><div id="favoriteOut" class="note">还没有收藏词汇。</div><h3 style="margin-top:18px">跟读历史</h3><div id="practiceHistory" class="note">还没有跟读记录。</div></div>
 </section>
-<section class="panel"><h2>② V5.2 分析架构与隐私说明</h2><div class="good">V5.2 使用统一逐句分析结果：AI 提供语义、词汇与语法；Kuromoji 提供形态分析辅助。后端按句分批处理，校验原句对应关系、词汇原文证据和语法例句证据。四个模块共享同一份逐句数据。</div><div class="warn" style="margin-top:9px">注音准确度取决于形态分析词典及上下文。人名、地名、专业词和多音字仍可能需要人工核对。AI 解析也可能出错，尤其是省略主语、长句和专业术语。</div><p class="footer">跟读评估依赖浏览器语音识别支持。文字匹配分数不等于真实发音质量或日语高低音评价；当前版本不会虚构音调分数。录音只临时处理，评估后释放，不保存声音文件。AI 功能由 Cloudflare Workers AI 提供，额度和费用以 Cloudflare 账户规则为准。</p></section>
+<section class="panel"><h2>② V5.3 分析架构与隐私说明</h2><div class="good">V5.2 使用统一逐句分析结果：AI 提供语义、词汇与语法；Kuromoji 提供形态分析辅助。后端按句分批处理，校验原句对应关系、词汇原文证据和语法例句证据。四个模块共享同一份逐句数据。</div><div class="warn" style="margin-top:9px">注音准确度取决于形态分析词典及上下文。人名、地名、专业词和多音字仍可能需要人工核对。AI 解析也可能出错，尤其是省略主语、长句和专业术语。</div><p class="footer">跟读评估依赖浏览器语音识别支持。文字匹配分数不等于真实发音质量或日语高低音评价；当前版本不会虚构音调分数。录音只临时处理，评估后释放，不保存声音文件。AI 功能由 Cloudflare Workers AI 提供，额度和费用以 Cloudflare 账户规则为准。</p></section>
 </main>
 <script>
 const $=id=>document.getElementById(id);const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -132,9 +132,8 @@ function normalizeTokens(tokens){
       i=best?bestEnd+1:i+1;
     }else{out.push(first);i++;}
   }
-  // 保留 Kuromoji 的原始词素边界和每个词素的 reading。
-  // 旧版把连续汉字词素强行合并后清空 reading，导致「読み仮名」在复合词上反而缺失。
-  // 复合词由 AI 词汇层按完整词汇单位展示；注音层不再牺牲词素读音来追求合词。
+  // 保留 Kuromoji 原始词素及其读音。不要把连续汉字词素强行合并后清空 reading；
+  // 复合词的整体读音交由 AI 词汇结果覆盖，无法确认时显示词素级注音。
   return out;
 }
 function getTokens(s){
@@ -236,8 +235,8 @@ function renderAll(){
       if(aiWords.some(v=>v.word!==word && v.word.includes(word))) continue;
       if(aiSet.has(word)) continue;
       const f=FALLBACK[word]||{};
-      if(!f[1]) continue; // Do not present an unverified token as a fully explained vocabulary item.
-      localWords.push({word,reading:f[0]||tokenReading(t),base_form:f[3]||t.basic_form||word,meaning:f[1],pos:f[2]||t.pos||'词性待确认',collocation:'',jlpt_level:''});
+      // 未被 AI/内置词典覆盖的词也保留在列表中，明确标注待确认，不静默丢弃。
+      localWords.push({word,reading:f[0]||tokenReading(t),base_form:f[3]||t.basic_form||word,meaning:f[1]||'AI 未覆盖：请结合上下文确认词义',pos:f[2]||t.pos||'词性待确认',collocation:'',jlpt_level:''});
     }
     const merged=[...aiWords];
     const seen=new Set(merged.map(v=>v.word));
@@ -261,7 +260,7 @@ function renderAll(){
   const aiGrammar=(aiData?.sentences||[]).flatMap((x,i)=>(Array.isArray(x.grammar)?x.grammar:[]).map(g=>({...g,sourceSentence:sentences[i]||'',sentenceIndex:i}))).filter(g=>studyIndices.includes(g.sentenceIndex));
   const localGs=[...new Map(studyIndices.flatMap(si=>hits(sentences[si]).map(g=>({...g,sentenceIndex:si,sourceSentence:sentences[si]}))).map(g=>[g[0]+'|'+g.sentenceIndex,g])).values()];
   const aiCards=aiGrammar.map(g=>`<div class="card grammar-card"><h3>${esc(g.pattern||'语法点')} <span class="pill">${esc(g.level||'级别待确认')}</span></h3><p><b>含义与语感：</b>${esc(g.explanation||g.meaning||'AI 未提供详细说明。')}</p><p><b>接续：</b>${esc(g.connection||'请结合原文确认')}</p><p><b>原文例句：</b>${esc(g.example||'本次 AI 未生成原文例句。')}</p><p><b>例句翻译：</b>${esc(g.example_translation||'本次 AI 未生成例句翻译，请重新进行 AI 分析。')}</p><p><b>易混淆表达：</b>${esc(g.confusion||'暂无可靠的易混淆表达；不为凑内容而编造。')}</p><p class="note">来源：第 ${g.sentenceIndex+1} 句</p></div>`);
-  const localCards='';
+  const localCards=localGs.map(g=>`<div class="card grammar-card"><h3>${esc(g[0])} <span class="pill">待确认（本地匹配）</span></h3><p><b>说明：</b>${esc(g[2]||'识别到该结构，具体语义需结合本句确认。')}</p><p><b>接续：</b>${esc(g[3]||'结合原句确认')}</p><p><b>补充说明：</b>${esc(g[4]||'本地规则候选')}</p><p><b>原文：</b>${esc(g.sourceSentence)}</p><p class="note">本地规则候选，不等同于已确认的 JLPT 考点 · 第 ${g.sentenceIndex+1} 句</p></div>`).join('');
   const structureCards=studyIndices.map(i=>{const sentence=sentences[i];return `<div class="card"><h3>第 ${i+1} 句：句子结构与助词功能</h3><p>${esc((currentSentenceData(i).structure||structure(sentence,tokensBySentence[i]||[])))}</p></div>`;});
   $('grammarOut').innerHTML=(aiCards.concat(localCards).join('')||'<div class="warn">暂未识别到明确的固定 JLPT 句型。下面仍提供句子结构、助词功能和谓语关系；这不代表句子没有语法。请启用 AI 分析以补充语境型考点。</div>')+structureCards.join('');
   renderListen();
@@ -271,9 +270,9 @@ async function aiAnalyze(){
   const text=$('source').value.trim(); if(!text)return;
   setStatus('正在调用 Cloudflare Workers AI，按句分批分析并共享到各模块……');
   try{
-    const res=await fetch('/api/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text,level:$('level').value,sentences})});
+    const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),120000);let res;try{res=await fetch('/api/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text,level:$('level').value,sentences}),signal:controller.signal});}finally{clearTimeout(timeout);}
     const data=await res.json();
-    if(!res.ok)throw new Error(data.error||`服务返回 ${res.status}`);
+    if(!res.ok)throw new Error([data.error||`服务返回 ${res.status}`,data.detail||'',data.model?`模型：${data.model}`:''].filter(Boolean).join(' · '));
     if(!Array.isArray(data.sentences)||data.sentences.length!==sentences.length)throw new Error('AI 返回句数与原文不一致，已拒绝错位结果');
     const aligned=data.sentences.map((row,i)=>{
       if(row.source_sentence!==sentences[i])return {source_sentence:sentences[i],translation:'',structure:'',vocabulary:[],grammar:[],status:'source_mismatch'};
@@ -371,15 +370,15 @@ function renderFavorites(){
   else a.sort((x,y)=>String(y.date||'').localeCompare(String(x.date||'')));
   $('favoriteOut').innerHTML=a.length?a.map((x)=>`<div class="card"><div class="row between"><b>${esc(x.word)}</b><div class="row"><span class="pill">${esc(x.jlpt_level||'等级待确认')}</span><button onclick="removeFavoriteByWord(${JSON.stringify(x.word)})">取消收藏</button></div></div><div>读音：${esc(x.reading||'未记录')} · 基本形：${esc(x.base_form||x.word)}</div><div>${esc(x.meaning||'待补充词义')}</div>${x.collocation?`<div>常见搭配：${esc(x.collocation)}</div>`:''}<div class="note">收藏日期：${esc(x.date||'')} · ${esc(x.pos||'')}</div></div>`).join(''):'当前筛选条件下没有收藏词汇。';
   const h=JSON.parse(localStorage.getItem('japanese-reading-listening:v5:practice')||'[]');
-  $('practiceHistory').innerHTML=h.length?h.slice().reverse().map(x=>`<div class="card"><b>${esc((x.date||'').slice(0,10))}</b><div>文字匹配参考分：${x.score===null?'暂不可评估':esc(String(x.score))+'/100'}</div><div class="note">${esc(x.suggestion||'')}</div></div>`).join(''):'还没有跟读记录。';
+  $('practiceHistory').innerHTML=h.length?h.slice().reverse().map(x=>`<div class="card"><b>${esc((x.date||'').slice(0,10))}</b><div>${esc(x.sentence||'')}</div><div>文字匹配参考分：${x.score===null?'暂不可评估':esc(String(x.score))+'/100'}</div><div class="note">${esc(x.suggestion||'')}</div></div>`).join(''):'还没有跟读记录。';
 }
 window.removeFavoriteByWord=w=>{saveFavorites(readFavorites().filter(x=>x.word!==w));renderFavorites();};
 $('showAllFavorites').onclick=renderFavorites;$('favoriteSort').onchange=renderFavorites;$('favoriteLevel').onchange=renderFavorites;
 $('reviewFavorites').onclick=()=>{const a=readFavorites();if(!a.length){$('favoriteOut').textContent='先收藏一些词汇，再开始测试。';return;}const x=a[Math.floor(Math.random()*a.length)];$('favoriteOut').innerHTML=`<div class="card"><b>记忆测试</b><div class="jp">${esc(x.word)}</div><button id="revealFav">显示答案</button><div id="favAnswer" hidden>读音：${esc(x.reading)}<br>基本形：${esc(x.base_form)}<br>词义：${esc(x.meaning)}</div></div>`;$('revealFav').onclick=()=>$('favAnswer').hidden=false;};
 // Recording is ephemeral. No audio chunks are collected, uploaded by this page, or persisted.
 // SpeechRecognition may process audio through the browser/OS speech service; its privacy policy applies.
-let v5Stream=null,v5Recognition=null,v5Transcript='',v5Start=0,v5Recording=false,v5RecognitionDone=false;
-function v5StopTracks(){if(v5Stream){v5Stream.getTracks().forEach(t=>t.stop());v5Stream=null;}}
+let v5Stream=null,v5Recorder=null,v5Recognition=null,v5Transcript='',v5Start=0,v5Recording=false,v5RecognitionDone=false;
+function v5StopTracks(){if(v5Stream){v5Stream.getTracks().forEach(t=>t.stop());v5Stream=null;}if(v5Recorder&&v5Recorder.state!=='inactive'){try{v5Recorder.stop()}catch(e){}}v5Recorder=null;}
 function v5Release(){try{if(v5Recognition){v5Recognition.onresult=null;v5Recognition.onend=null;v5Recognition.onerror=null;v5Recognition.stop();}}catch(e){}v5Recognition=null;v5StopTracks();v5Recording=false;}
 function v5Distance(a,b){let p=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){let q=[i];for(let j=1;j<=b.length;j++)q[j]=Math.min(q[j-1]+1,p[j]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=q;}return p[b.length];}
 function v5SaveResult(seconds){
@@ -387,7 +386,7 @@ function v5SaveResult(seconds){
   const heard=clean(v5Transcript),target=clean(sentences[current]||'');
   const score=heard.length?Math.max(0,Math.round((1-v5Distance(target,heard)/Math.max(1,target.length))*100)):null;
   const suggestion=score===null?'未获得可靠的日语识别文本，暂不评分。':score>=95?'识别文本与原文高度接近。仍需自行确认发音、音调和自然度。':score>=80?'存在少量漏读或识别差异。建议对照原文逐处检查，再慢速跟读。':score>=60?'识别结果与原文有明显差异。建议拆成短语练习，重点检查漏读、错读。':'识别结果差异较大。请先慢速分句练习，并检查麦克风和环境噪声。';
-  const record={date:new Date().toISOString(),score,suggestion};
+  const record={date:new Date().toISOString(),sentence:sentences[current],score,suggestion};
   try{const h=JSON.parse(localStorage.getItem('japanese-reading-listening:v5:practice')||'[]');h.push(record);localStorage.setItem('japanese-reading-listening:v5:practice',JSON.stringify(h.slice(-300)));}catch(e){}
   $('recordResult').innerHTML=`<div class="good"><b>跟读结果</b><p>识别文本：${esc(v5Transcript||'没有获得识别文本')}</p><p>文字匹配参考分：${score===null?'暂不可评估':score+'/100'}</p><p>录音时长：${Math.round(seconds)} 秒</p><p>分析建议：${esc(suggestion)}</p><p class="record-note">此分数只比较浏览器识别文本与目标原文，不是发音准确度、音高/声调或口音评分。网页不收集音频片段、不上传录音文件、不保存声音；浏览器语音识别服务如何处理语音，取决于浏览器/系统服务自身政策。</p></div>`;
   v5Transcript='';v5Release();$('recordStart').disabled=false;$('recordStop').disabled=true;$('recordStatus').textContent='评估完成。网页临时麦克风轨道已释放；只保存分数、句子和文字分析建议。';renderFavorites();
@@ -399,7 +398,8 @@ $('recordStart').onclick=async()=>{
   try{
     v5Release();v5Transcript='';v5RecognitionDone=false;
     v5Stream=await navigator.mediaDevices.getUserMedia({audio:true});
-    // No MediaRecorder is created; the page does not create or buffer an audio file.
+    // Recorder is used only to reflect the active microphone session. No dataavailable handler is attached.
+    if(window.MediaRecorder){v5Recorder=new MediaRecorder(v5Stream);v5Recorder.start();}
     v5Recognition=new SR();v5Recognition.lang='ja-JP';v5Recognition.continuous=true;v5Recognition.interimResults=true;
     v5Recognition.onresult=e=>{let text='';for(let i=0;i<e.results.length;i++)text+=e.results[i][0].transcript;v5Transcript=text;};
     v5Recognition.onerror=e=>{$('recordStatus').textContent='语音识别提示：'+(e.error||'识别异常')+'。停止后仍会按已取得文本判断，可能无法评分。';};
@@ -421,5 +421,5 @@ $('recordDiscard').onclick=()=>{v5Release();v5Transcript='';$('recordStart').dis
 window.addEventListener('beforeunload',v5Release);
 
 renderFavorites();
-setStatus('V5.2 页面已就绪。请输入日语文章，然后点击「开始分析」。');
+setStatus('V5.1 页面已就绪。请输入日语文章，然后点击「开始分析」。');
 </script></body></html>
