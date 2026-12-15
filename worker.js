@@ -34,7 +34,7 @@ export default {
 ${text}`;
 
       try {
-        const model = env.AI_MODEL || "@cf/deepseek-ai/deepseek-v4.1-flash-1017";
+        const model = env.AI_MODEL || "@cf/zai-org/glm-4.7-flash";
         const result = await env.AI.run(model, {
           messages: [
             { role: "system", content: "Return valid JSON only. You are a careful Japanese language tutor." },
