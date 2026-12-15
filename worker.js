@@ -1,13 +1,29 @@
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+
     if (url.pathname === "/api/analyze" && request.method === "POST") {
-      if (!env.AI) return Response.json({ error: "Workers AI binding is not configured." }, { status: 503 });
+      if (!env.AI) {
+        return Response.json(
+          { error: "Workers AI binding is not configured." },
+          { status: 503 }
+        );
+      }
+
       let body;
-      try { body = await request.json(); } catch { return Response.json({ error: "Invalid JSON" }, { status: 400 }); }
+      try {
+        body = await request.json();
+      } catch {
+        return Response.json({ error: "Invalid JSON" }, { status: 400 });
+      }
+
       const text = String(body.text || "").slice(0, 9000);
       const level = String(body.level || "综合").slice(0, 10);
-      if (!text.trim()) return Response.json({ error: "Text is required" }, { status: 400 });
+
+      if (!text.trim()) {
+        return Response.json({ error: "Text is required" }, { status: 400 });
+      }
+
       const prompt = `你是一名精通现代日语、日语语料用法、形态学和JLPT N3-N1考试的专业教师。请从真实日语的用词习惯、构词方式、活用规律、助词搭配、惯用表达和句法结构出发分析文章。不得依赖某篇文章的固定词表，不得把连续汉字机械拆成单字，不得为了凑JLPT考点而编造语法。
 任务要求：
 1. 按原文句子逐句分析，保留原文顺序和标点，每句只对应一个对象。
@@ -20,23 +36,48 @@ export default {
 8. 只返回合法JSON，不要Markdown或额外文字。严格使用格式：{"sentences":[{"translation":"自然中文翻译","structure":"句子结构与助词功能","grammar":[{"pattern":"语法结构","level":"N3/N2/N1/非JLPT基础语法/待确认","explanation":"含义、语感、使用场景","connection":"接续方式","example":"原文中的准确片段","example_translation":"该片段的中文翻译","confusion":"易混淆表达及区别；无则空字符串"}],"vocabulary":[{"word":"原文词形","reading":"假名","meaning":"中文义及语境义","pos":"词性及活用形","base_form":"辞书形或基本形","collocation":"常见搭配；无则空字符串"}]}]}。
 文章：
 ${text}`;
+
       try {
         const result = await env.AI.run("@cf/meta/llama-3.1-8b-instruct", {
           messages: [
-            { role: "system", content: "You are a careful Japanese language tutor. Return valid JSON only and follow the requested schema exactly." },
-            { role: "user", content: prompt }
+            {
+              role: "system",
+              content: "You are a careful Japanese language tutor. Return valid JSON only and follow the requested schema exactly."
+            },
+            {
+              role: "user",
+              content: prompt
+            }
           ],
           max_tokens: 4000
         });
+
         let raw = result.response || result.result || result.output || "";
-        raw = String(raw).replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "").trim();
+        raw = String(raw)
+          .replace(/^```(?:json)?\s*/i, "")
+          .replace(/\s*```$/, "")
+          .trim();
+
         const parsed = JSON.parse(raw);
-        if (!Array.isArray(parsed.sentences)) throw new Error("Invalid AI response schema");
-        return Response.json(parsed, { headers: { "Cache-Control": "no-store" } });
+
+        if (!Array.isArray(parsed.sentences)) {
+          throw new Error("Invalid AI response schema");
+        }
+
+        return Response.json(parsed, {
+          headers: { "Cache-Control": "no-store" }
+        });
       } catch (e) {
-        return Response.json({ error: "AI analysis failed", detail: String(e.message || e) }, { status: 502 });
+        return Response.json(
+          {
+            error: "AI analysis failed",
+            detail: String(e.message || e)
+          },
+          { status: 502 }
+        );
       }
     }
+
     return env.ASSETS.fetch(request);
   }
 };
