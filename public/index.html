@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5f7fb"><title>日语精读与听力学习室 V6</title>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5f7fb"><title>日语精读与听力学习室 V6.1</title>
 <style>
 :root{--bg:#f4f6fa;--panel:#fff;--ink:#202b3c;--muted:#68778b;--line:#e1e7ef;--blue:#315f9d;--soft:#edf3fb;--green:#eaf6ef;--amber:#fff5df;--red:#fff0ef}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif}header{background:#fff;border-bottom:1px solid var(--line);padding:18px max(16px,calc((100% - 1180px)/2))}h1{font-size:23px;margin:0}header p{margin:3px 0 0;color:var(--muted);font-size:13px}main{max-width:1180px;margin:22px auto;padding:0 15px 50px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}h2{font-size:18px;margin:0 0 12px}h3{font-size:15px;margin:0 0 7px}textarea{width:100%;min-height:150px;border:1px solid #cbd5e1;border-radius:10px;padding:12px;font:16px/1.8 inherit;resize:vertical}button,select,input{font:inherit}button,select{border:1px solid #cbd5e1;background:#fff;color:var(--ink);border-radius:9px;padding:8px 11px}button{cursor:pointer}button.primary{background:var(--blue);color:#fff;border-color:var(--blue)}button:disabled{opacity:.5;cursor:wait}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}.muted,.note{font-size:13px;color:var(--muted)}.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}.tabs button.active{background:var(--soft);border-color:#9db5d5;color:#214e86}.tab{display:none}.tab.active{display:block}.pill{display:inline-block;border-radius:20px;background:var(--soft);color:#315f9d;padding:1px 8px;font-size:12px;margin:2px 4px 2px 0}.sentence{padding:15px 0;border-bottom:1px solid var(--line)}.sentence:last-child{border:0}.jp{font-size:21px;line-height:2.5;overflow-wrap:anywhere}.jp ruby{ruby-position:over}rt{font-size:11px;color:#60738e}.zh{margin-top:7px;color:#34465e}.card{border:1px solid var(--line);border-radius:11px;padding:13px;margin:9px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.hint{background:var(--soft);border-radius:9px;padding:10px 12px;margin-top:8px}.warn{background:var(--amber);border-radius:9px;padding:10px 12px;font-size:13px}.good{background:var(--green);border-radius:9px;padding:10px 12px;font-size:13px}.error{background:var(--red);border-radius:9px;padding:10px 12px;font-size:13px}.word{display:inline-block;border:1px solid var(--line);border-radius:8px;padding:3px 7px;margin:3px}.word b{font-size:15px}.word small{display:block;color:var(--muted)}table{width:100%;border-collapse:collapse}td,th{text-align:left;border-bottom:1px solid var(--line);padding:9px 7px;vertical-align:top}th{font-size:13px;color:var(--muted)}.status{font-size:13px;color:var(--muted);margin-top:8px}.field{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.field label{font-size:13px;color:var(--muted)}input[type=range]{max-width:130px}.toggle{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--muted)}.sentence-head{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.struct{font-size:13px;color:var(--muted);margin-top:5px}.hide-ruby rt{visibility:hidden}.listen-line{padding:14px 12px;border-bottom:1px solid var(--line);border-radius:9px}.listen-line.active{background:var(--soft);outline:1px solid #9db5d5}.listen-line .listen-jp{font-size:21px;line-height:2.5;overflow-wrap:anywhere}.listen-line .listen-zh{margin-top:7px;color:#34465e}.listen-line .listen-meta{font-size:12px;color:var(--muted);margin-bottom:4px}.footer{font-size:12px;color:var(--muted)}.study-word{border-left:4px solid #9db5d5}.study-word .word-title{font-size:19px;font-weight:700}.study-meta{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.study-label{font-size:12px;color:var(--muted);min-width:66px;display:inline-block}.sentence-group{margin:14px 0 18px;padding:12px;border:1px solid var(--line);border-radius:12px}.sentence-group h3{margin-bottom:8px}.grammar-card{border-left:4px solid #b7c9df}.favorite-tools{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.record-note{font-size:12px;color:var(--muted)}@media(max-width:700px){main{padding:0 10px 35px}.panel{padding:14px}.grid{grid-template-columns:1fr}.jp{font-size:19px}}
 </style></head><body>
-<header><h1>日语精读与听力学习室 <span class="pill">V6 通用语言分析引擎</span></h1><p>JLPT N3–N1 · AI 共享分析 · 逐句精读 · 词汇语法 · 听力训练</p></header>
+<header><h1>日语精读与听力学习室 <span class="pill">V6.1 通用语言分析引擎</span></h1><p>JLPT N3–N1 · 上下文读音校验 · AI 共享分析 · 逐句精读 · 词汇语法 · 听力训练</p></header>
 <main>
 <section class="panel"><h2>① 输入学习材料</h2><textarea id="source" placeholder="粘贴日语文章、工作邮件、新闻或教材内容……">今後の業務について、改めて確認する必要があります。
 新しい担当者に作業内容を説明したうえで、問題がないか確認してください。
 予定どおりに進まない場合は、早めに上司へ報告することが大切です。</textarea>
 <div class="row" style="margin-top:10px"><button class="primary" id="analyze">开始分析</button><button id="clear">清空</button><label class="toggle"><input type="checkbox" id="useAI" checked> 使用 AI 深度解析</label><label class="toggle"><input type="checkbox" id="showZh" checked> 显示中文翻译</label><label class="toggle"><input type="checkbox" id="showFurigana" checked> 显示假名</label><select id="viewMode"><option value="article">整篇文章</option><option value="single">单句学习</option></select><select id="level"><option>N3</option><option>N2</option><option selected>N1</option><option>综合</option></select></div>
-<p class="note">AI 负责整句语义、词汇与语法；Kuromoji 负责词法与读音辅助。所有 AI 结果按原句校验并共享；缺失项明确标记，不用猜测内容补齐。</p><div id="engineStatus" class="status">后台词法引擎将在分析时加载……</div></section>
+<p class="note">AI 负责整句语义、词汇与语法；Kuromoji 负责词法与读音辅助。AI 读音先经过假名合法性检查，非假名内容不会作为注音显示。所有 AI 结果按原句校验并共享；缺失项明确标记，不用猜测内容补齐。</p><div id="engineStatus" class="status">后台词法引擎将在分析时加载……</div></section>
 <section class="panel"><div class="tabs"><button class="active" data-tab="reading">逐句精读</button><button data-tab="vocab">逐词解析</button><button data-tab="grammar">语法考点</button><button data-tab="listening">听力训练</button><button data-tab="favorites">我的收藏</button></div>
 <div class="tab active" id="reading"><div class="row between"><h2>逐句精读</h2><span class="note" id="sentenceCount">等待分析</span></div><div class="row" style="margin:0 0 10px"><label class="toggle"><input type="checkbox" id="readingShowFurigana" checked> 显示假名</label><label class="toggle"><input type="checkbox" id="readingShowZh" checked> 显示中文翻译</label></div><div id="readingOut" class="note">输入日语后点击“开始分析”。</div></div>
 <div class="tab" id="vocab"><h2>逐词解析</h2><div id="vocabOut" class="note">等待分析。</div></div>
@@ -17,7 +17,7 @@
 <div class="tab" id="listening"><h2>听力与跟读</h2><div class="grid"><div class="card"><h3>朗读者与语速</h3><div class="field"><label>日语声音</label><select id="voice" style="min-width:190px;max-width:100%"><option>正在读取系统语音……</option></select><button id="refreshVoices">刷新</button></div><div class="row" style="margin-top:9px"><label class="muted">语速</label><select id="rate"><option value="0.65">0.65× 慢速</option><option value="0.8">0.8×</option><option value="0.9">0.9×</option><option value="1" selected>1.0× 标准</option><option value="1.1">1.1×</option><option value="1.2">1.2×</option></select><label class="muted">音调</label><input id="pitch" type="range" min="0.7" max="1.3" step="0.1" value="1"><span id="pitchVal" class="note">1.0</span></div><button id="previewVoice" style="margin-top:9px">试听声音</button></div><div class="card"><h3>播放控制</h3><div class="row"><button id="play" class="primary">▶ 播放全文</button><button id="playOne">播放当前句</button><button id="pause">暂停</button><button id="resume">继续</button><button id="stop">停止</button></div><div class="row" style="margin-top:9px"><button id="prev">上一句</button><button id="next">下一句</button><label class="toggle"><input id="blind" type="checkbox"> 盲听（隐藏原文）</label></div></div></div><div class="row" style="margin-top:12px"><label class="toggle"><input id="listenShowFurigana" type="checkbox" checked> 听力全文显示假名</label><label class="toggle"><input id="listenShowZh" type="checkbox" checked> 听力全文显示中文</label></div><div class="card"><h3>逐句跟读与发音评估</h3><p class="note">网页不收集音频片段、不上传录音文件、不保存声音；仅在当前练习中使用麦克风。评估后释放麦克风，只保存日期、句子、文字匹配参考分和建议。浏览器语音识别可能由浏览器/系统服务处理，具体按其隐私政策。</p><div class="row"><button id="recordStart" class="primary">● 开始录音</button><button id="recordStop" disabled>结束录音并评估</button><button id="recordDiscard">放弃本次录音</button></div><div id="recordStatus" class="status">等待录音。需要允许浏览器使用麦克风。</div><div id="recordResult"></div></div><div id="listenText" style="margin-top:12px"></div><div id="listenStatus" class="status">语音来自当前设备/浏览器。可用声音数量和质量因设备而异。</div></div>
 <div class="tab" id="favorites"><h2>我的词汇收藏</h2><p class="note">收藏保存在当前浏览器本地，不会上传。清理浏览器网站数据可能导致收藏丢失。</p><div class="favorite-tools"><button id="reviewFavorites">开始记忆测试</button><button id="showAllFavorites">显示全部收藏</button><label class="toggle">排序 <select id="favoriteSort"><option value="date">最近收藏</option><option value="level">JLPT 等级</option><option value="kana">词汇顺序</option></select></label><label class="toggle">等级 <select id="favoriteLevel"><option value="all">全部等级</option><option>N1</option><option>N2</option><option>N3</option><option>N4</option><option>N5</option><option value="unknown">待确认</option></select></label></div><div id="favoriteOut" class="note">还没有收藏词汇。</div><h3 style="margin-top:18px">跟读历史</h3><div id="practiceHistory" class="note">还没有跟读记录。</div></div>
 </section>
-<section class="panel"><h2>② V6 分析架构与隐私说明</h2><div class="good">V6 使用统一逐句分析结果：AI 提供语义、词汇与语法；Kuromoji 提供形态分析辅助。后端按句分批处理，校验原句对应关系、词汇原文证据和语法例句证据。四个模块共享同一份逐句数据。</div><div class="warn" style="margin-top:9px">注音准确度取决于形态分析词典及上下文。人名、地名、专业词和多音字仍可能需要人工核对。AI 解析也可能出错，尤其是省略主语、长句和专业术语。</div><p class="footer">跟读评估依赖浏览器语音识别支持。文字匹配分数不等于真实发音质量或日语高低音评价；当前版本不会虚构音调分数。录音只临时处理，评估后释放，不保存声音文件。AI 功能由 Cloudflare Workers AI 提供，额度和费用以 Cloudflare 账户规则为准。</p></section>
+<section class="panel"><h2>② V6.1 分析架构与隐私说明</h2><div class="good">V6.1 使用统一逐句分析结果：AI 提供语义、词汇与语法；Kuromoji 提供形态分析辅助。后端按句分批处理，校验原句对应关系、词汇原文证据和语法例句证据。四个模块共享同一份逐句数据。</div><div class="warn" style="margin-top:9px">注音准确度取决于形态分析词典及上下文。人名、地名、专业词和多音字仍可能需要人工核对。AI 解析也可能出错，尤其是省略主语、长句和专业术语。</div><p class="footer">跟读评估依赖浏览器语音识别支持。文字匹配分数不等于真实发音质量或日语高低音评价；当前版本不会虚构音调分数。录音只临时处理，评估后释放，不保存声音文件。AI 功能由 Cloudflare Workers AI 提供，额度和费用以 Cloudflare 账户规则为准。</p></section>
 </main>
 <script>
 const $=id=>document.getElementById(id);const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -108,7 +108,21 @@ function initTokenizer(){
   return tokenizerPromise;
 }
 function splitSentences(t){return t.split(/(?<=[。！？!?])/).map(x=>x.trim()).filter(Boolean)}
-function fallbackTokens(s){let out=[];const keys=Object.keys(FALLBACK).filter(k=>!['について','たうえで','場合は','てください','ことが大切'].includes(k)).sort((a,b)=>b.length-a.length);let i=0;while(i<s.length){let hit=keys.find(k=>s.startsWith(k,i));if(hit){let d=FALLBACK[hit];out.push({surface_form:hit,reading:d[0].toUpperCase(),basic_form:d[3]||hit,pos:d[2],word_type:'KNOWN'});i+=hit.length;}else{let c=s[i];out.push({surface_form:c,reading:/[ぁ-んァ-ンー]/.test(c)?c:'',basic_form:c,pos:/[一-龯]/.test(c)?'未识别汉字':'其他',word_type:'UNKNOWN'});i++;}}return out;}
+function fallbackTokens(s){
+  const out=[];
+  const keys=Object.keys(FALLBACK).filter(k=>!['について','たうえで','場合は','てください','ことが大切'].includes(k)).sort((a,b)=>b.length-a.length);
+  const kind=c=>/[一-龯々〆ヵヶ]/.test(c)?'kanji':/[ぁ-ゖァ-ヶー]/.test(c)?'kana':/[A-Za-z0-9０-９]/.test(c)?'latin':/\s/.test(c)?'space':'other';
+  for(let i=0;i<s.length;){
+    const hit=keys.find(k=>s.startsWith(k,i));
+    if(hit){const d=FALLBACK[hit];out.push({surface_form:hit,reading:d[0].toUpperCase(),basic_form:d[3]||hit,pos:d[2],word_type:'KNOWN'});i+=hit.length;continue;}
+    const c=s[i],type=kind(c);let j=i+1;
+    if(type==='kanji'||type==='kana'||type==='latin'||type==='space')while(j<s.length&&kind(s[j])===type)j++;
+    const surface=s.slice(i,j);
+    out.push({surface_form:surface,reading:type==='kana'?surface:'',basic_form:surface,pos:type==='kanji'?'未识别词汇':type==='kana'?'未识别假名词':type==='latin'?'外来语/字母串':type==='space'?'空白':'其他',word_type:'UNKNOWN'});
+    i=j;
+  }
+  return out;
+}
 function normalizeTokens(tokens){
   const keys=Object.keys(FALLBACK).filter(k=>!['について','たうえで','場合は','てください','ことが大切'].includes(k)).sort((a,b)=>b.length-a.length);
   const out=[];
@@ -140,7 +154,17 @@ function getTokens(s){
   if(!tokenizerReady||!tokenizerWorker)return Promise.resolve(normalizeTokens(fallbackTokens(s)));
   return new Promise((resolve,reject)=>{const id=++workerJobId;workerJobs.set(id,{resolve:t=>resolve(normalizeTokens(t)),reject});tokenizerWorker.postMessage({type:'tokenize',id,text:s});setTimeout(()=>{const job=workerJobs.get(id);if(job){workerJobs.delete(id);resolve(normalizeTokens(fallbackTokens(s)));}},10000);});
 }
-function tokenReading(t){if(t.reading&&t.reading!=='*')return t.reading.replace(/[ァ-ン]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60));return /^[ぁ-んァ-ンー]+$/.test(t.surface_form)?t.surface_form:''}
+function normalizeKanaReading(value){
+  const raw=String(value??'').trim().replace(/[\s　]/g,'');
+  // 只接受日语假名；拒绝罗马音、汉字释义及混合内容，避免把错误读音展示成注音。
+  if(!raw || !/^[ぁ-ゖァ-ヶー]+$/.test(raw))return '';
+  return raw.replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60));
+}
+function tokenReading(t){
+  const candidate=normalizeKanaReading(t?.reading);
+  if(candidate&&candidate!=='*')return candidate;
+  return /^[ぁ-ゖァ-ヶー]+$/.test(String(t?.surface_form||''))?normalizeKanaReading(t.surface_form):'';
+}
 // Match a surface word against one or more adjacent Kuromoji tokens and combine their readings.
 // This is language-general: it does not depend on a hand-maintained list of example words.
 function readingForSurface(word, tokens){
@@ -163,7 +187,7 @@ function tokenHTML(t){const w=t.surface_form,r=tokenReading(t);if(!/[一-龯]/.t
 function renderJP(ts,show){return ts.map(t=>show?tokenHTML(t):esc(t.surface_form)).join('')}
 function renderSentenceJP(sentence,ts,ai,show){
   if(!show)return esc(sentence);
-  const vocab=(Array.isArray(ai?.vocabulary)?ai.vocabulary:[]).filter(v=>v.word&&sentence.includes(v.word)).map(v=>({...v,reading:v.reading||v.kana||v.furigana||(FALLBACK[v.word]&&FALLBACK[v.word][0])||readingForSurface(v.word,ts)||''})).filter(v=>v.reading).sort((a,b)=>b.word.length-a.word.length);
+  const vocab=(Array.isArray(ai?.vocabulary)?ai.vocabulary:[]).filter(v=>v.word&&sentence.includes(v.word)).map(v=>({...v,reading:normalizeKanaReading(v.reading||v.kana||v.furigana)||(FALLBACK[v.word]&&normalizeKanaReading(FALLBACK[v.word][0]))||readingForSurface(v.word,ts)||''})).filter(v=>v.reading).sort((a,b)=>b.word.length-a.word.length);
   const tokenSegments=[];let offset=0;
   for(const t of (ts||[])){const surface=String(t.surface_form||'');if(!surface)continue;const at=sentence.indexOf(surface,offset);if(at>=0){tokenSegments.push({start:at,end:at+surface.length,t});offset=at+surface.length;}}
   let out='',i=0;
@@ -242,7 +266,7 @@ function renderAll(){
       const matchedToken=sentenceTokens.find(t=>t.surface_form===word);
       return {
         word,
-        reading:v.reading||v.kana||v.furigana||local[0]|| (matchedToken?tokenReading(matchedToken):readingForSurface(word,sentenceTokens)),
+        reading:normalizeKanaReading(v.reading||v.kana||v.furigana)||normalizeKanaReading(local[0])||(matchedToken?tokenReading(matchedToken):readingForSurface(word,sentenceTokens)),
         base_form:v.base_form||v.baseForm||v.dictionary_form||v.lemma||local[3]||word,
         meaning:v.meaning||v.translation||v.definition||local[1]||'',
         pos:v.pos||v.part_of_speech||v.partOfSpeech||local[2]||'',
