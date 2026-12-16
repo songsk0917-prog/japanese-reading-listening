@@ -22,8 +22,8 @@ function makePrompt(items, level) {
 必须逐项输出输入中的全局 sentence_index 与 source_sentence，保持原样、顺序和数量，不得遗漏或合并。
 1.translation：完整自然中文整句翻译，不得逐词拼接。
 2.structure：解释主干、修饰关系、从句、助词、时态语态、补助动词及省略；无法判断主语要说明。
-3.vocabulary：只列原文真实连续出现、有学习价值的完整词汇/搭配/有意义活用词。word 必须是原文连续子串；给读音、词性、辞书形、语境词义、搭配。JLPT等级不确定写待确认。
-4.grammar：列原句实际出现的重要句型、复合助词、形式名词、补助动词、活用及句法关系。提供明确接续规则、语感、原文连续片段和片段翻译。无可靠JLPT等级写待确认。不要提供易混淆表达。
+3.vocabulary：尽可能覆盖原文中有学习价值的完整词汇、复合词、惯用搭配及有意义的活用形式；不要把一个完整词拆成单个汉字，也不要把助词等功能成分误列为普通词汇。word 必须是原文真实连续子串；reading 必须只使用平假名或片假名，不得使用罗马音、汉字或中文，不确定读音时返回空字符串；结合整句上下文判断多音词读音。给词性、辞书形、语境词义、搭配。JLPT等级不确定写待确认。
+4.grammar：列原句实际出现的重要句型、复合助词、形式名词、补助动词、活用及句法关系。提供明确接续规则、语感、原文连续片段和片段翻译。无可靠JLPT等级写待确认。不要提供易混淆表达。应同时识别固定句型与依赖上下文的语法功能，不要只搜索固定字符串。
 5.不得把目标等级当成词汇等级；不确定就标待确认，不得编造。
 严格 JSON，不要 Markdown。
 输入：${JSON.stringify(items)}
@@ -32,7 +32,7 @@ function makePrompt(items, level) {
 async function analyzeChunk(env, items, level) {
   const result = await env.AI.run(MODEL, {
     messages: [
-      { role: "system", content: "Return valid JSON only. Preserve every sentence_index and source_sentence exactly. Do not invent source examples." },
+      { role: "system", content: "Return valid JSON only. Preserve every sentence_index and source_sentence exactly. Do not invent source examples. For every vocabulary reading, output Japanese kana only; if uncertain, output an empty string. Analyze word boundaries and grammar from the full sentence context, not a fixed keyword list." },
       { role: "user", content: makePrompt(items, level) }
     ],
     max_tokens: 5000,
@@ -45,6 +45,13 @@ async function analyzeChunk(env, items, level) {
   if (!parsed || !Array.isArray(parsed.sentences)) throw new Error("AI_JSON_SHAPE: 缺少 sentences 数组");
   return parsed.sentences;
 }
+
+function normalizeKanaReading(value) {
+  const raw = cleanString(value, 80).replace(/[\s　]/g, "");
+  if (!raw || !/^[ぁ-ゖァ-ヶー]+$/.test(raw)) return "";
+  return raw.replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60));
+}
+
 function normalizeSentence(ai, source) {
   const echoed = cleanString(ai?.source_sentence, MAX_SENTENCE);
   // Never allow a shifted/mismatched response to be attached to another source sentence.
@@ -58,7 +65,7 @@ function normalizeSentence(ai, source) {
     if (/^[ってたぁぃぅぇぉー]$/.test(word) && !/助詞|助動詞|文法/.test(pos)) return null;
     return {
       word,
-      reading: cleanString(v?.reading, 80),
+      reading: normalizeKanaReading(v?.reading),
       meaning: cleanString(v?.meaning, 300),
       pos,
       base_form: cleanString(v?.base_form, 80),
@@ -104,7 +111,7 @@ export default {
       const supplied = Array.isArray(body.sentences) ? body.sentences.map(s => typeof s === "string" ? s.trim() : "") : [];
       if (!text) return Response.json({ error: "Text is required" }, { status: 400 });
       const sentences = supplied.length ? supplied : text.split(/(?<=[。！？!?])/).map(s => s.trim()).filter(Boolean);
-      if (sentences.some(s => !s || s.length > MAX_SENTENCE)) return Response.json({ error: "每句必须为 1–${MAX_SENTENCE} 个字符，请检查文章切句。" }, { status: 413 });
+      if (sentences.some(s => !s || s.length > MAX_SENTENCE)) return Response.json({ error: `每句必须为 1–${MAX_SENTENCE} 个字符，请检查文章切句。` }, { status: 413 });
       if (sentences.length > MAX_SENTENCES) return Response.json({ error: `最多分析 ${MAX_SENTENCES} 句，请分批输入。` }, { status: 413 });
       if (sentences.some(s => !text.includes(s))) return Response.json({ error: "句子列表与原文不一致，请重新分析。" }, { status: 400 });
       const output = new Array(sentences.length);
@@ -141,7 +148,7 @@ export default {
       try {
         const indexed=sentences.map((source_sentence,sentence_index)=>({sentence_index,source_sentence}));
         for(let i=0;i<indexed.length;i+=CHUNK_SIZE) await process(indexed.slice(i,i+CHUNK_SIZE));
-        return Response.json({ schema_version:"3.0", model:MODEL, sentence_count:sentences.length, ai_calls:calls, sentences:output, warnings }, { headers: { "Cache-Control": "no-store" } });
+        return Response.json({ schema_version:"3.1", model:MODEL, sentence_count:sentences.length, ai_calls:calls, sentences:output, warnings }, { headers: { "Cache-Control": "no-store" } });
       } catch (error) {
         return Response.json({ error: "AI analysis failed", detail: cleanString(error?.message || String(error), 500), model: MODEL, completed_sentences: output.length, ai_calls: calls }, { status: 502, headers: { "Cache-Control": "no-store" } });
       }
