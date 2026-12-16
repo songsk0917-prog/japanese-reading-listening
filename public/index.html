@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5f7fb"><title>日语精读与听力学习室 V5.2</title>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5f7fb"><title>日语精读与听力学习室 V6</title>
 <style>
 :root{--bg:#f4f6fa;--panel:#fff;--ink:#202b3c;--muted:#68778b;--line:#e1e7ef;--blue:#315f9d;--soft:#edf3fb;--green:#eaf6ef;--amber:#fff5df;--red:#fff0ef}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif}header{background:#fff;border-bottom:1px solid var(--line);padding:18px max(16px,calc((100% - 1180px)/2))}h1{font-size:23px;margin:0}header p{margin:3px 0 0;color:var(--muted);font-size:13px}main{max-width:1180px;margin:22px auto;padding:0 15px 50px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}h2{font-size:18px;margin:0 0 12px}h3{font-size:15px;margin:0 0 7px}textarea{width:100%;min-height:150px;border:1px solid #cbd5e1;border-radius:10px;padding:12px;font:16px/1.8 inherit;resize:vertical}button,select,input{font:inherit}button,select{border:1px solid #cbd5e1;background:#fff;color:var(--ink);border-radius:9px;padding:8px 11px}button{cursor:pointer}button.primary{background:var(--blue);color:#fff;border-color:var(--blue)}button:disabled{opacity:.5;cursor:wait}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}.muted,.note{font-size:13px;color:var(--muted)}.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}.tabs button.active{background:var(--soft);border-color:#9db5d5;color:#214e86}.tab{display:none}.tab.active{display:block}.pill{display:inline-block;border-radius:20px;background:var(--soft);color:#315f9d;padding:1px 8px;font-size:12px;margin:2px 4px 2px 0}.sentence{padding:15px 0;border-bottom:1px solid var(--line)}.sentence:last-child{border:0}.jp{font-size:21px;line-height:2.5;overflow-wrap:anywhere}.jp ruby{ruby-position:over}rt{font-size:11px;color:#60738e}.zh{margin-top:7px;color:#34465e}.card{border:1px solid var(--line);border-radius:11px;padding:13px;margin:9px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.hint{background:var(--soft);border-radius:9px;padding:10px 12px;margin-top:8px}.warn{background:var(--amber);border-radius:9px;padding:10px 12px;font-size:13px}.good{background:var(--green);border-radius:9px;padding:10px 12px;font-size:13px}.error{background:var(--red);border-radius:9px;padding:10px 12px;font-size:13px}.word{display:inline-block;border:1px solid var(--line);border-radius:8px;padding:3px 7px;margin:3px}.word b{font-size:15px}.word small{display:block;color:var(--muted)}table{width:100%;border-collapse:collapse}td,th{text-align:left;border-bottom:1px solid var(--line);padding:9px 7px;vertical-align:top}th{font-size:13px;color:var(--muted)}.status{font-size:13px;color:var(--muted);margin-top:8px}.field{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.field label{font-size:13px;color:var(--muted)}input[type=range]{max-width:130px}.toggle{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--muted)}.sentence-head{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.struct{font-size:13px;color:var(--muted);margin-top:5px}.hide-ruby rt{visibility:hidden}.listen-line{padding:14px 12px;border-bottom:1px solid var(--line);border-radius:9px}.listen-line.active{background:var(--soft);outline:1px solid #9db5d5}.listen-line .listen-jp{font-size:21px;line-height:2.5;overflow-wrap:anywhere}.listen-line .listen-zh{margin-top:7px;color:#34465e}.listen-line .listen-meta{font-size:12px;color:var(--muted);margin-bottom:4px}.footer{font-size:12px;color:var(--muted)}.study-word{border-left:4px solid #9db5d5}.study-word .word-title{font-size:19px;font-weight:700}.study-meta{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.study-label{font-size:12px;color:var(--muted);min-width:66px;display:inline-block}.sentence-group{margin:14px 0 18px;padding:12px;border:1px solid var(--line);border-radius:12px}.sentence-group h3{margin-bottom:8px}.grammar-card{border-left:4px solid #b7c9df}.favorite-tools{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.record-note{font-size:12px;color:var(--muted)}@media(max-width:700px){main{padding:0 10px 35px}.panel{padding:14px}.grid{grid-template-columns:1fr}.jp{font-size:19px}}
 </style></head><body>
-<header><h1>日语精读与听力学习室 <span class="pill">V5.3 修复版通用分析引擎</span></h1><p>JLPT N3–N1 · AI 共享分析 · 逐句精读 · 词汇语法 · 听力训练</p></header>
+<header><h1>日语精读与听力学习室 <span class="pill">V6 通用语言分析引擎</span></h1><p>JLPT N3–N1 · AI 共享分析 · 逐句精读 · 词汇语法 · 听力训练</p></header>
 <main>
 <section class="panel"><h2>① 输入学习材料</h2><textarea id="source" placeholder="粘贴日语文章、工作邮件、新闻或教材内容……">今後の業務について、改めて確認する必要があります。
 新しい担当者に作業内容を説明したうえで、問題がないか確認してください。
@@ -11,17 +11,17 @@
 <div class="row" style="margin-top:10px"><button class="primary" id="analyze">开始分析</button><button id="clear">清空</button><label class="toggle"><input type="checkbox" id="useAI" checked> 使用 AI 深度解析</label><label class="toggle"><input type="checkbox" id="showZh" checked> 显示中文翻译</label><label class="toggle"><input type="checkbox" id="showFurigana" checked> 显示假名</label><select id="viewMode"><option value="article">整篇文章</option><option value="single">单句学习</option></select><select id="level"><option>N3</option><option>N2</option><option selected>N1</option><option>综合</option></select></div>
 <p class="note">AI 负责整句语义、词汇与语法；Kuromoji 负责词法与读音辅助。所有 AI 结果按原句校验并共享；缺失项明确标记，不用猜测内容补齐。</p><div id="engineStatus" class="status">后台词法引擎将在分析时加载……</div></section>
 <section class="panel"><div class="tabs"><button class="active" data-tab="reading">逐句精读</button><button data-tab="vocab">逐词解析</button><button data-tab="grammar">语法考点</button><button data-tab="listening">听力训练</button><button data-tab="favorites">我的收藏</button></div>
-<div class="tab active" id="reading"><div class="row between"><h2>逐句精读</h2><span class="note" id="sentenceCount">等待分析</span></div><div id="readingOut" class="note">输入日语后点击“开始分析”。</div></div>
+<div class="tab active" id="reading"><div class="row between"><h2>逐句精读</h2><span class="note" id="sentenceCount">等待分析</span></div><div class="row" style="margin:0 0 10px"><label class="toggle"><input type="checkbox" id="readingShowFurigana" checked> 显示假名</label><label class="toggle"><input type="checkbox" id="readingShowZh" checked> 显示中文翻译</label></div><div id="readingOut" class="note">输入日语后点击“开始分析”。</div></div>
 <div class="tab" id="vocab"><h2>逐词解析</h2><div id="vocabOut" class="note">等待分析。</div></div>
 <div class="tab" id="grammar"><h2>语法结构与 JLPT 考点</h2><p class="note">以 AI 对原句的语境分析为主；本地句法提示只作辅助，不将未经上下文确认的规则候选冒充已确认考点。</p><div id="grammarOut" class="note">等待分析。</div></div>
 <div class="tab" id="listening"><h2>听力与跟读</h2><div class="grid"><div class="card"><h3>朗读者与语速</h3><div class="field"><label>日语声音</label><select id="voice" style="min-width:190px;max-width:100%"><option>正在读取系统语音……</option></select><button id="refreshVoices">刷新</button></div><div class="row" style="margin-top:9px"><label class="muted">语速</label><select id="rate"><option value="0.65">0.65× 慢速</option><option value="0.8">0.8×</option><option value="0.9">0.9×</option><option value="1" selected>1.0× 标准</option><option value="1.1">1.1×</option><option value="1.2">1.2×</option></select><label class="muted">音调</label><input id="pitch" type="range" min="0.7" max="1.3" step="0.1" value="1"><span id="pitchVal" class="note">1.0</span></div><button id="previewVoice" style="margin-top:9px">试听声音</button></div><div class="card"><h3>播放控制</h3><div class="row"><button id="play" class="primary">▶ 播放全文</button><button id="playOne">播放当前句</button><button id="pause">暂停</button><button id="resume">继续</button><button id="stop">停止</button></div><div class="row" style="margin-top:9px"><button id="prev">上一句</button><button id="next">下一句</button><label class="toggle"><input id="blind" type="checkbox"> 盲听（隐藏原文）</label></div></div></div><div class="row" style="margin-top:12px"><label class="toggle"><input id="listenShowFurigana" type="checkbox" checked> 听力全文显示假名</label><label class="toggle"><input id="listenShowZh" type="checkbox" checked> 听力全文显示中文</label></div><div class="card"><h3>逐句跟读与发音评估</h3><p class="note">网页不收集音频片段、不上传录音文件、不保存声音；仅在当前练习中使用麦克风。评估后释放麦克风，只保存日期、句子、文字匹配参考分和建议。浏览器语音识别可能由浏览器/系统服务处理，具体按其隐私政策。</p><div class="row"><button id="recordStart" class="primary">● 开始录音</button><button id="recordStop" disabled>结束录音并评估</button><button id="recordDiscard">放弃本次录音</button></div><div id="recordStatus" class="status">等待录音。需要允许浏览器使用麦克风。</div><div id="recordResult"></div></div><div id="listenText" style="margin-top:12px"></div><div id="listenStatus" class="status">语音来自当前设备/浏览器。可用声音数量和质量因设备而异。</div></div>
 <div class="tab" id="favorites"><h2>我的词汇收藏</h2><p class="note">收藏保存在当前浏览器本地，不会上传。清理浏览器网站数据可能导致收藏丢失。</p><div class="favorite-tools"><button id="reviewFavorites">开始记忆测试</button><button id="showAllFavorites">显示全部收藏</button><label class="toggle">排序 <select id="favoriteSort"><option value="date">最近收藏</option><option value="level">JLPT 等级</option><option value="kana">词汇顺序</option></select></label><label class="toggle">等级 <select id="favoriteLevel"><option value="all">全部等级</option><option>N1</option><option>N2</option><option>N3</option><option>N4</option><option>N5</option><option value="unknown">待确认</option></select></label></div><div id="favoriteOut" class="note">还没有收藏词汇。</div><h3 style="margin-top:18px">跟读历史</h3><div id="practiceHistory" class="note">还没有跟读记录。</div></div>
 </section>
-<section class="panel"><h2>② V5.3 分析架构与隐私说明</h2><div class="good">V5.2 使用统一逐句分析结果：AI 提供语义、词汇与语法；Kuromoji 提供形态分析辅助。后端按句分批处理，校验原句对应关系、词汇原文证据和语法例句证据。四个模块共享同一份逐句数据。</div><div class="warn" style="margin-top:9px">注音准确度取决于形态分析词典及上下文。人名、地名、专业词和多音字仍可能需要人工核对。AI 解析也可能出错，尤其是省略主语、长句和专业术语。</div><p class="footer">跟读评估依赖浏览器语音识别支持。文字匹配分数不等于真实发音质量或日语高低音评价；当前版本不会虚构音调分数。录音只临时处理，评估后释放，不保存声音文件。AI 功能由 Cloudflare Workers AI 提供，额度和费用以 Cloudflare 账户规则为准。</p></section>
+<section class="panel"><h2>② V6 分析架构与隐私说明</h2><div class="good">V6 使用统一逐句分析结果：AI 提供语义、词汇与语法；Kuromoji 提供形态分析辅助。后端按句分批处理，校验原句对应关系、词汇原文证据和语法例句证据。四个模块共享同一份逐句数据。</div><div class="warn" style="margin-top:9px">注音准确度取决于形态分析词典及上下文。人名、地名、专业词和多音字仍可能需要人工核对。AI 解析也可能出错，尤其是省略主语、长句和专业术语。</div><p class="footer">跟读评估依赖浏览器语音识别支持。文字匹配分数不等于真实发音质量或日语高低音评价；当前版本不会虚构音调分数。录音只临时处理，评估后释放，不保存声音文件。AI 功能由 Cloudflare Workers AI 提供，额度和费用以 Cloudflare 账户规则为准。</p></section>
 </main>
 <script>
 const $=id=>document.getElementById(id);const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const FALLBACK={'近年':['きんねん','近年来','名词'],'働き方':['はたらきかた','工作方式','名词'],'対する':['たいする','针对；对于','动词'],'考え方':['かんがえかた','看法；思考方式','名词'],'大きく':['おおきく','大幅地','い形容词连用形','大きい'],'変わって':['かわって','发生变化；改变','动词て形','変わる'],'以前':['いぜん','以前','名词/副词'],'会社':['かいしゃ','公司','名词'],'毎日':['まいにち','每天','名词/副词'],'出勤し':['しゅっきんし','出勤；上班','动词连用形','出勤する'],'決められた':['きめられた','被规定的','动词被动形','決める'],'時間':['じかん','时间','名词'],'働く':['はたらく','工作','五段动词'],'一般的':['いっぱんてき','普遍的；一般的','な形容词'],'インターネット':['インターネット','互联网','名词'],'普及':['ふきゅう','普及','名词/サ变动词'],'自宅':['じたく','自己家；家中','名词'],'外出先':['がいしゅつさき','外出地点','名词'],'仕事':['しごと','工作','名词'],'できる':['できる','能够；可以','一段动词'],'増えて':['ふえて','增加','动词て形','増える'],'このような':['このような','这样的','连体词'],'通勤時間':['つうきんじかん','通勤时间','名词'],'減らせる':['へらせる','能够减少','动词可能形','減らす'],'点':['てん','方面；一点','名词'],'便利':['べんり','方便','な形容词'],'一方':['いっぽう','另一方面','接续词/名词'],'私生活':['しせいかつ','私人生活','名词'],'区別':['くべつ','区别；区分','名词/サ变动词'],'つきにくく':['つきにくく','难以形成；不容易区分','い形容词连用形','つきにくい'],'終わって':['おわって','结束之后','动词て形','終わる'],'なかなか':['なかなか','怎么也；很难','副词'],'休めない':['やすめない','不能休息','动词可能否定形','休む'],'問題':['もんだい','问题','名词'],'大切':['たいせつ','重要','な形容词'],'自由':['じゆう','自由','名词/な形容词'],'取り入れる':['とりいれる','引入；采用','一段动词'],'自体':['じたい','本身','名词'],'自分':['じぶん','自己','名词'],'合った':['あった','适合的','动词过去形','合う'],'見つけ':['みつけ','找到','动词连用形','見つける'],'生活':['せいかつ','生活','名词/サ变动词'],'バランス':['バランス','平衡','名词'],'保つ':['たもつ','保持','五段动词'],'今日':['きょう','今天','名词'],'昨日':['きのう','昨天','名词'],'一昨日':['おととい','前天','名词'],'明日':['あした','明天','名词'],'大人':['おとな','大人；成年人','名词'],'今年':['ことし','今年','名词'],'去年':['きょねん','去年','名词'],'来年':['らいねん','明年','名词'],'日本語':['にほんご','日语','名词'],'日本':['にほん','日本','名词'],'会社':['かいしゃ','公司','名词'],'社会':['しゃかい','社会','名词'],'人間':['にんげん','人类；人','名词'],'一人':['ひとり','一个人；独自','名词'],'二人':['ふたり','两个人','名词'],'今後':['こんご','今后','名词'],'業務':['ぎょうむ','业务','名词'],'改めて':['あらためて','重新；再次','副词'],'確認':['かくにん','确认；核实','名词/サ变动词'],'必要':['ひつよう','必要','名词/な形容词'],'担当者':['たんとうしゃ','负责人','名词'],'作業':['さぎょう','作业；工作','名词/サ变动词'],'説明':['せつめい','说明；解释','名词/サ变动词'],'問題':['もんだい','问题','名词'],'予定':['よてい','计划；预定','名词'],'報告':['ほうこく','报告；汇报','名词/サ变动词'],'上司':['じょうし','上司','名词'],'大切':['たいせつ','重要','な形容词'],'場合':['ばあい','情况；场合','名词'],'内容':['ないよう','内容','名词'],'早め':['はやめ','尽早；提前一些','名词/副词'],'進む':['すすむ','前进；进展','五段动词'],'新しい':['あたらしい','新的','い形容词'],'について':['について','关于','语法'],'たうえで':['たうえで','在……之后；在……基础上','语法'],'場合は':['ばあいは','如果……；在……情况下','语法'],'てください':['てください','请……','语法'],'ことが大切':['ことがたいせつ','做……很重要','语法']};
+const FALLBACK={'近年':['きんねん','近年来','名词'],'場面':['ばめん','场面；情形','名词'],'効率性':['こうりつせい','效率性','名词'],'効率':['こうりつ','效率','名词'],'重視':['じゅうし','重视；注重','名词/サ变动词'],'重視される':['じゅうしされる','受到重视；被重视','动词被动态','重視する'],'社会':['しゃかい','社会','名词'],'あらゆる':['あらゆる','所有；各种各样的','连体词'],'時間':['じかん','时间','名词'],'活用':['かつよう','活用；有效利用','名词/サ变动词'],'確か':['たしか','确实；的确','な形容词/副词'],'資源':['しげん','资源','名词'],'成果':['せいか','成果','名词'],'組織':['そしき','组织','名词'],'個人':['こじん','个人','名词'],'重要':['じゅうよう','重要','な形容词'],'課題':['かだい','课题；问题','名词'],'追求':['ついきゅう','追求','名词/サ变动词'],'本来':['ほんらい','本来；原本','副词/名词'],'短縮':['たんしゅく','缩短','名词/サ变动词'],'人間関係':['にんげんかんけい','人际关系','名词'],'築く':['きずく','建立；构筑','五段动词'],'相手':['あいて','对方','名词'],'理解':['りかい','理解','名词/サ变动词'],'意見':['いけん','意见','名词'],'違い':['ちがい','差异；不同','名词'],'受け入れる':['うけいれる','接受；接纳','一段动词'],'信頼':['しんらい','信赖；信任','名词/サ变动词'],'過程':['かてい','过程','名词'],'欠かせない':['かかせない','不可或缺','动词否定形','欠かす'],'数値化':['すうちか','数值化','名词/サ变动词'],'短期的':['たんきてき','短期的','な形容词'],'評価':['ひょうか','评价','名词/サ变动词'],'基準':['きじゅん','标准','名词'],'見落とす':['みおとす','忽略；看漏','五段动词'],'目的化':['もくてきか','目的化','名词/サ变动词'],'恐れ':['おそれ','担忧；恐怕','名词'],'否定':['ひてい','否定','名词/サ变动词'],'問い直す':['といなおす','重新审视；重新提出问题','五段动词'],'節約':['せつやく','节约','名词/サ变动词'],'創造的':['そうぞうてき','创造性的','な形容词'],'活動':['かつどう','活动','名词/サ变动词'],'対話':['たいわ','对话','名词/サ变动词'],'振り返る':['ふりかえる','回顾；反思','五段动词'],'近年':['きんねん','近年来','名词'],'働き方':['はたらきかた','工作方式','名词'],'対する':['たいする','针对；对于','动词'],'考え方':['かんがえかた','看法；思考方式','名词'],'大きく':['おおきく','大幅地','い形容词连用形','大きい'],'変わって':['かわって','发生变化；改变','动词て形','変わる'],'以前':['いぜん','以前','名词/副词'],'会社':['かいしゃ','公司','名词'],'毎日':['まいにち','每天','名词/副词'],'出勤し':['しゅっきんし','出勤；上班','动词连用形','出勤する'],'決められた':['きめられた','被规定的','动词被动形','決める'],'時間':['じかん','时间','名词'],'働く':['はたらく','工作','五段动词'],'一般的':['いっぱんてき','普遍的；一般的','な形容词'],'インターネット':['インターネット','互联网','名词'],'普及':['ふきゅう','普及','名词/サ变动词'],'自宅':['じたく','自己家；家中','名词'],'外出先':['がいしゅつさき','外出地点','名词'],'仕事':['しごと','工作','名词'],'できる':['できる','能够；可以','一段动词'],'増えて':['ふえて','增加','动词て形','増える'],'このような':['このような','这样的','连体词'],'通勤時間':['つうきんじかん','通勤时间','名词'],'減らせる':['へらせる','能够减少','动词可能形','減らす'],'点':['てん','方面；一点','名词'],'便利':['べんり','方便','な形容词'],'一方':['いっぽう','另一方面','接续词/名词'],'私生活':['しせいかつ','私人生活','名词'],'区別':['くべつ','区别；区分','名词/サ变动词'],'つきにくく':['つきにくく','难以形成；不容易区分','い形容词连用形','つきにくい'],'終わって':['おわって','结束之后','动词て形','終わる'],'なかなか':['なかなか','怎么也；很难','副词'],'休めない':['やすめない','不能休息','动词可能否定形','休む'],'問題':['もんだい','问题','名词'],'大切':['たいせつ','重要','な形容词'],'自由':['じゆう','自由','名词/な形容词'],'取り入れる':['とりいれる','引入；采用','一段动词'],'自体':['じたい','本身','名词'],'自分':['じぶん','自己','名词'],'合った':['あった','适合的','动词过去形','合う'],'見つけ':['みつけ','找到','动词连用形','見つける'],'生活':['せいかつ','生活','名词/サ变动词'],'バランス':['バランス','平衡','名词'],'保つ':['たもつ','保持','五段动词'],'今日':['きょう','今天','名词'],'昨日':['きのう','昨天','名词'],'一昨日':['おととい','前天','名词'],'明日':['あした','明天','名词'],'大人':['おとな','大人；成年人','名词'],'今年':['ことし','今年','名词'],'去年':['きょねん','去年','名词'],'来年':['らいねん','明年','名词'],'日本語':['にほんご','日语','名词'],'日本':['にほん','日本','名词'],'会社':['かいしゃ','公司','名词'],'社会':['しゃかい','社会','名词'],'人間':['にんげん','人类；人','名词'],'一人':['ひとり','一个人；独自','名词'],'二人':['ふたり','两个人','名词'],'今後':['こんご','今后','名词'],'業務':['ぎょうむ','业务','名词'],'改めて':['あらためて','重新；再次','副词'],'確認':['かくにん','确认；核实','名词/サ变动词'],'必要':['ひつよう','必要','名词/な形容词'],'担当者':['たんとうしゃ','负责人','名词'],'作業':['さぎょう','作业；工作','名词/サ变动词'],'説明':['せつめい','说明；解释','名词/サ变动词'],'問題':['もんだい','问题','名词'],'予定':['よてい','计划；预定','名词'],'報告':['ほうこく','报告；汇报','名词/サ变动词'],'上司':['じょうし','上司','名词'],'大切':['たいせつ','重要','な形容词'],'場合':['ばあい','情况；场合','名词'],'内容':['ないよう','内容','名词'],'早め':['はやめ','尽早；提前一些','名词/副词'],'進む':['すすむ','前进；进展','五段动词'],'新しい':['あたらしい','新的','い形容词'],'について':['について','关于','语法'],'たうえで':['たうえで','在……之后；在……基础上','语法'],'場合は':['ばあいは','如果……；在……情况下','语法'],'てください':['てください','请……','语法'],'ことが大切':['ことがたいせつ','做……很重要','语法']};
 const GRAMMAR=[
 ['について','N3','关于……；以……为主题','名词＋について','用于说明、讨论、确认、调查的主题。常见于「について説明する／確認する／話し合う」。'],
 ['に対して','N3','对于……；对……采取某种态度或动作','名词＋に対して','指出动作、态度或评价所指向的对象；也可表示前后对比。'],
@@ -141,11 +141,29 @@ function getTokens(s){
   return new Promise((resolve,reject)=>{const id=++workerJobId;workerJobs.set(id,{resolve:t=>resolve(normalizeTokens(t)),reject});tokenizerWorker.postMessage({type:'tokenize',id,text:s});setTimeout(()=>{const job=workerJobs.get(id);if(job){workerJobs.delete(id);resolve(normalizeTokens(fallbackTokens(s)));}},10000);});
 }
 function tokenReading(t){if(t.reading&&t.reading!=='*')return t.reading.replace(/[ァ-ン]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60));return /^[ぁ-んァ-ンー]+$/.test(t.surface_form)?t.surface_form:''}
+// Match a surface word against one or more adjacent Kuromoji tokens and combine their readings.
+// This is language-general: it does not depend on a hand-maintained list of example words.
+function readingForSurface(word, tokens){
+  if(!word||!Array.isArray(tokens))return '';
+  const exact=tokens.find(t=>t.surface_form===word);
+  if(exact){const r=tokenReading(exact);if(r)return r;}
+  for(let i=0;i<tokens.length;i++){
+    let surface='',reading='';
+    for(let j=i;j<Math.min(tokens.length,i+8);j++){
+      const t=tokens[j],part=String(t?.surface_form||'');
+      if(!part)break;
+      surface+=part;reading+=tokenReading(t)||part;
+      if(surface===word)return reading;
+      if(!word.startsWith(surface))break;
+    }
+  }
+  return '';
+}
 function tokenHTML(t){const w=t.surface_form,r=tokenReading(t);if(!/[一-龯]/.test(w)||!r||r===w)return esc(w);return `<ruby>${esc(w)}<rt>${esc(r)}</rt></ruby>`}
 function renderJP(ts,show){return ts.map(t=>show?tokenHTML(t):esc(t.surface_form)).join('')}
 function renderSentenceJP(sentence,ts,ai,show){
   if(!show)return esc(sentence);
-  const vocab=(Array.isArray(ai?.vocabulary)?ai.vocabulary:[]).filter(v=>v.word&&v.reading&&sentence.includes(v.word)).sort((a,b)=>b.word.length-a.word.length);
+  const vocab=(Array.isArray(ai?.vocabulary)?ai.vocabulary:[]).filter(v=>v.word&&sentence.includes(v.word)).map(v=>({...v,reading:v.reading||v.kana||v.furigana||(FALLBACK[v.word]&&FALLBACK[v.word][0])||readingForSurface(v.word,ts)||''})).filter(v=>v.reading).sort((a,b)=>b.word.length-a.word.length);
   const tokenSegments=[];let offset=0;
   for(const t of (ts||[])){const surface=String(t.surface_form||'');if(!surface)continue;const at=sentence.indexOf(surface,offset);if(at>=0){tokenSegments.push({start:at,end:at+surface.length,t});offset=at+surface.length;}}
   let out='',i=0;
@@ -195,8 +213,8 @@ function structure(s,ts=[]){
 let aiData = null;
 function currentSentenceData(i){return aiData && Array.isArray(aiData.sentences) ? aiData.sentences[i] || {} : {};}
 function renderAll(){
-  const showRuby = $('showFurigana') ? $('showFurigana').checked : $('furigana').checked;
-  const showZh = $('showZh') ? $('showZh').checked : true;
+  const showRuby = $('readingShowFurigana') ? $('readingShowFurigana').checked : ($('showFurigana') ? $('showFurigana').checked : true);
+  const showZh = $('readingShowZh') ? $('readingShowZh').checked : ($('showZh') ? $('showZh').checked : true);
   const mode = $('viewMode') ? $('viewMode').value : 'article';
   $('sentenceCount').textContent = `${sentences.length} 句`;
   const indices = mode === 'single' ? [Math.max(0, Math.min(current, sentences.length-1))] : sentences.map((_,i)=>i);
@@ -218,20 +236,26 @@ function renderAll(){
   const renderVocabForSentence=(si)=>{
     const sentenceTokens=tokensBySentence[si]||[];
     const aiSentence=currentSentenceData(si);
-    const aiWords=(Array.isArray(aiSentence.vocabulary)?aiSentence.vocabulary:[]).map(v=>({
-      word:String(v.word||v.surface||v.term||v.text||'').trim(),
-      reading:v.reading||v.kana||v.furigana||'',
-      base_form:v.base_form||v.baseForm||v.dictionary_form||v.lemma||'',
-      meaning:v.meaning||v.translation||v.definition||'',
-      pos:v.pos||v.part_of_speech||v.partOfSpeech||'',
-      collocation:v.collocation||v.collocations||'',
-      jlpt_level:v.jlpt_level||v.level||''
-    })).filter(v=>v.word && sentences[si].includes(v.word) && !isFragment(v.word,v.pos));
+    const aiWords=(Array.isArray(aiSentence.vocabulary)?aiSentence.vocabulary:[]).map(v=>{
+      const word=String(v.word||v.surface||v.term||v.text||'').trim();
+      const local=FALLBACK[word]||{};
+      const matchedToken=sentenceTokens.find(t=>t.surface_form===word);
+      return {
+        word,
+        reading:v.reading||v.kana||v.furigana||local[0]|| (matchedToken?tokenReading(matchedToken):readingForSurface(word,sentenceTokens)),
+        base_form:v.base_form||v.baseForm||v.dictionary_form||v.lemma||local[3]||word,
+        meaning:v.meaning||v.translation||v.definition||local[1]||'',
+        pos:v.pos||v.part_of_speech||v.partOfSpeech||local[2]||'',
+        collocation:v.collocation||v.collocations||'',
+        jlpt_level:v.jlpt_level||v.level||''
+      };
+    }).filter(v=>v.word && sentences[si].includes(v.word) && !isFragment(v.word,v.pos));
     const aiSet=new Set(aiWords.map(v=>v.word));
     const localWords=[];
     for(const t of sentenceTokens){
       const word=String(t.surface_form||'').trim();
       if(isFragment(word,t.pos)) continue;
+      if(word.length===1 && /^[一-龯]$/.test(word) && !String(t.pos||'').includes('名詞')) continue;
       if(aiWords.some(v=>v.word!==word && v.word.includes(word))) continue;
       if(aiSet.has(word)) continue;
       const f=FALLBACK[word]||{};
@@ -259,8 +283,9 @@ function renderAll(){
 
   const aiGrammar=(aiData?.sentences||[]).flatMap((x,i)=>(Array.isArray(x.grammar)?x.grammar:[]).map(g=>({...g,sourceSentence:sentences[i]||'',sentenceIndex:i}))).filter(g=>studyIndices.includes(g.sentenceIndex));
   const localGs=[...new Map(studyIndices.flatMap(si=>hits(sentences[si]).map(g=>({...g,sentenceIndex:si,sourceSentence:sentences[si]}))).map(g=>[g[0]+'|'+g.sentenceIndex,g])).values()];
-  const aiCards=aiGrammar.map(g=>`<div class="card grammar-card"><h3>${esc(g.pattern||'语法点')} <span class="pill">${esc(g.level||'级别待确认')}</span></h3><p><b>含义与语感：</b>${esc(g.explanation||g.meaning||'AI 未提供详细说明。')}</p><p><b>接续：</b>${esc(g.connection||'请结合原文确认')}</p><p><b>原文例句：</b>${esc(g.example||'本次 AI 未生成原文例句。')}</p><p><b>例句翻译：</b>${esc(g.example_translation||'本次 AI 未生成例句翻译，请重新进行 AI 分析。')}</p><p><b>易混淆表达：</b>${esc(g.confusion||'暂无可靠的易混淆表达；不为凑内容而编造。')}</p><p class="note">来源：第 ${g.sentenceIndex+1} 句</p></div>`);
-  const localCards=localGs.map(g=>`<div class="card grammar-card"><h3>${esc(g[0])} <span class="pill">待确认（本地匹配）</span></h3><p><b>说明：</b>${esc(g[2]||'识别到该结构，具体语义需结合本句确认。')}</p><p><b>接续：</b>${esc(g[3]||'结合原句确认')}</p><p><b>补充说明：</b>${esc(g[4]||'本地规则候选')}</p><p><b>原文：</b>${esc(g.sourceSentence)}</p><p class="note">本地规则候选，不等同于已确认的 JLPT 考点 · 第 ${g.sentenceIndex+1} 句</p></div>`).join('');
+  const connectionFor=pattern=>({'ようになる':'动词辞书形／ない形＋ようになる。例：働くようになる／行かないようになる；表示习惯、能力或状态逐渐变化。','ている':'动词て形＋いる（五段・一段・サ变动词均先变て形）；根据动词性质和语境表示动作进行、反复习惯或结果状态。','てしまう':'动词て形＋しまう。','こと':'动词／い形容词普通形＋こと；な形容词＋なこと；名词＋であること（依具体结构判断）。'}[pattern]||'请按原文中该结构前接的活用形确认；若前接形式不足以判定，不应猜测。');
+  const aiCards=aiGrammar.map(g=>`<div class="card grammar-card"><h3>${esc(g.pattern||'语法点')} <span class="pill">${esc(g.level||'级别待确认')}</span></h3><p><b>含义与语感：</b>${esc(g.explanation||g.meaning||'AI 未提供详细说明。')}</p><p><b>接续：</b>${esc(g.connection||connectionFor(g.pattern||''))}</p><p><b>原文例句：</b>${esc(g.example||'本次 AI 未生成原文例句。')}</p><p><b>例句翻译：</b>${esc(g.example_translation||'本次 AI 未生成例句翻译，请重新进行 AI 分析。')}</p><p class="note">来源：第 ${g.sentenceIndex+1} 句</p></div>`);
+  const localCards=localGs.map(g=>`<div class="card grammar-card"><h3>${esc(g[0])} <span class="pill">待确认（本地匹配）</span></h3><p><b>说明：</b>${esc(g[2]||'识别到该结构，具体语义需结合本句确认。')}</p><p><b>接续：</b>${esc(g[3]||connectionFor(g[0]))}</p><p><b>补充说明：</b>${esc(g[4]||'本地规则候选')}</p><p><b>原文：</b>${esc(g.sourceSentence)}</p><p class="note">本地规则候选，不等同于已确认的 JLPT 考点 · 第 ${g.sentenceIndex+1} 句</p></div>`).join('');
   const structureCards=studyIndices.map(i=>{const sentence=sentences[i];return `<div class="card"><h3>第 ${i+1} 句：句子结构与助词功能</h3><p>${esc((currentSentenceData(i).structure||structure(sentence,tokensBySentence[i]||[])))}</p></div>`;});
   $('grammarOut').innerHTML=(aiCards.concat(localCards).join('')||'<div class="warn">暂未识别到明确的固定 JLPT 句型。下面仍提供句子结构、助词功能和谓语关系；这不代表句子没有语法。请启用 AI 分析以补充语境型考点。</div>')+structureCards.join('');
   renderListen();
@@ -342,8 +367,10 @@ function playSentenceAt(i,continueAll=false){if(!sentences.length)return;current
 window.playSentence=i=>{playAllActive=false;playSentenceAt(i,false)};
 function playAll(){if(!sentences.length)return;playAllActive=true;playSentenceAt(0,true)}
 document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');$(b.dataset.tab).classList.add('active');if(b.dataset.tab==='favorites')renderFavorites()}));
-$('analyze').onclick=analyze;$('clear').onclick=()=>{$('source').value='';sentences=[];aiData=null;['readingOut','vocabOut','grammarOut','listenText'].forEach(id=>$(id).textContent='等待输入。');$('sentenceCount').textContent='等待分析';if('speechSynthesis'in window)speechSynthesis.cancel()};if($('showFurigana'))$('showFurigana').onchange=()=>sentences.length&&renderAll();
-if($('showZh'))$('showZh').onchange=()=>sentences.length&&renderAll();
+$('analyze').onclick=analyze;$('clear').onclick=()=>{$('source').value='';sentences=[];aiData=null;['readingOut','vocabOut','grammarOut','listenText'].forEach(id=>$(id).textContent='等待输入。');$('sentenceCount').textContent='等待分析';if('speechSynthesis'in window)speechSynthesis.cancel()};if($('showFurigana'))$('showFurigana').onchange=()=>{if($('readingShowFurigana'))$('readingShowFurigana').checked=$('showFurigana').checked;if(sentences.length)renderAll();};
+if($('showZh'))$('showZh').onchange=()=>{if($('readingShowZh'))$('readingShowZh').checked=$('showZh').checked;if(sentences.length)renderAll();};
+if($('readingShowFurigana'))$('readingShowFurigana').onchange=()=>{if($('showFurigana'))$('showFurigana').checked=$('readingShowFurigana').checked;if(sentences.length)renderAll();};
+if($('readingShowZh'))$('readingShowZh').onchange=()=>{if($('showZh'))$('showZh').checked=$('readingShowZh').checked;if(sentences.length)renderAll();};
 if($('listenShowFurigana'))$('listenShowFurigana').onchange=()=>sentences.length&&renderListen();
 if($('listenShowZh'))$('listenShowZh').onchange=()=>sentences.length&&renderListen();
 if($('viewMode'))$('viewMode').onchange=()=>sentences.length&&renderAll();$('play').onclick=playAll;$('playOne').onclick=()=>{playAllActive=false;playSentenceAt(current,false)};$('previewVoice').onclick=()=>speak('こんにちは。日本語の発音と読み上げ速度を確認します。');$('refreshVoices').onclick=()=>{loadVoices();setTimeout(loadVoices,500)};$('pause').onclick=()=>speechSynthesis.pause();$('resume').onclick=()=>speechSynthesis.resume();$('stop').onclick=()=>{playAllActive=false;speechSynthesis.cancel();renderListen()};$('prev').onclick=()=>{current=Math.max(0,current-1);if(sentences.length)renderAll()};$('next').onclick=()=>{current=Math.min(sentences.length-1,current+1);if(sentences.length)renderAll()};$('blind').onchange=renderListen;$('pitch').oninput=()=>$('pitchVal').textContent=Number($('pitch').value).toFixed(1);
@@ -421,5 +448,5 @@ $('recordDiscard').onclick=()=>{v5Release();v5Transcript='';$('recordStart').dis
 window.addEventListener('beforeunload',v5Release);
 
 renderFavorites();
-setStatus('V5.1 页面已就绪。请输入日语文章，然后点击「开始分析」。');
+setStatus('V6 页面已就绪。请输入日语文章，然后点击「开始分析」。');
 </script></body></html>
